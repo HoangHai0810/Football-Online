@@ -16,10 +16,27 @@ public class StartupService {
     private final PlayerTemplateRepository playerTemplateRepository;
     private final PlayerCardRepository playerCardRepository;
     private final SquadFormationRepository squadFormationRepository;
+    private final UserCareerRepository userCareerRepository;
     private final SeasonGeneratorService seasonGeneratorService;
 
     @Transactional
     public void initializeNewUser(Users user) {
+        initializeStarterSquadIfMissing(user);
+        initializeCareerIfMissing(user);
+    }
+
+    @Transactional(readOnly = true)
+    public boolean needsStarterSquad(Users user) {
+        return playerCardRepository.findByOwnerId(user.getId()).isEmpty();
+    }
+
+    private void initializeStarterSquadIfMissing(Users user) {
+        List<PlayerCard> existingCards = playerCardRepository.findByOwnerId(user.getId());
+        if (!existingCards.isEmpty()) {
+            initializeFormationIfMissing(user, existingCards);
+            return;
+        }
+
         List<PlayerTemplate> templates = playerTemplateRepository.findAll();
         List<PlayerTemplate> starters = templates.stream()
                 .filter(p -> p.getOvr() >= 60 && p.getOvr() <= 80)
@@ -35,6 +52,14 @@ public class StartupService {
                     .template(template)
                     .upgradeLevel(1)
                     .build()));
+        }
+
+        initializeFormationIfMissing(user, cards);
+    }
+
+    private void initializeFormationIfMissing(Users user, List<PlayerCard> cards) {
+        if (squadFormationRepository.findFirstByUserOrderByIdDesc(user).isPresent()) {
+            return;
         }
 
         Map<String, Long> lineup = new HashMap<>();
@@ -57,7 +82,12 @@ public class StartupService {
         } catch (Exception e) {
 
         }
+    }
 
+    private void initializeCareerIfMissing(Users user) {
+        if (userCareerRepository.findFirstByUserOrderByIdDesc(user).isPresent()) {
+            return;
+        }
         seasonGeneratorService.createNewSeason(user);
     }
 }

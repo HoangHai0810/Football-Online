@@ -43,7 +43,7 @@ public class AuthController {
                 .email(request.getEmail())
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .coins(50000L)
+                .coins(Users.STARTING_COINS)
                 .role("ROLE_USER")
                 .build();
 
@@ -67,6 +67,13 @@ public class AuthController {
 
         Users user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with username: " + request.getUsername()));
+
+        if (startupService.needsStarterSquad(user)
+                && (user.getCoins() == null || user.getCoins() < Users.STARTING_COINS)) {
+            user.setCoins(Users.STARTING_COINS);
+            user = userRepository.save(user);
+        }
+        startupService.initializeNewUser(user);
         
         String token = jwtUtils.generateToken(user);
         

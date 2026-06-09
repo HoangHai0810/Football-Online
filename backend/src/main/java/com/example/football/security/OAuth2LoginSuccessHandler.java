@@ -62,18 +62,21 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
                                         .password(UUID.randomUUID().toString())
                                         .provider("google")
                                         .providerId(googleId)
-                                        .coins(30000L)
+                                        .coins(Users.STARTING_COINS)
                                         .clubName("FC ARENA")
                                         .role("ROLE_USER")
                                         .build();
                                 
-                                Users savedUser = userRepository.save(newUser);
-
-                                startupService.initializeNewUser(savedUser);
-                                
-                                return savedUser;
+                                return userRepository.save(newUser);
                             });
                 });
+
+        if (startupService.needsStarterSquad(user)
+                && (user.getCoins() == null || user.getCoins() < Users.STARTING_COINS)) {
+            user.setCoins(Users.STARTING_COINS);
+            user = userRepository.save(user);
+        }
+        startupService.initializeNewUser(user);
 
         String token = jwtUtils.generateToken(user);
         log.info("OAuth2 login success for user: {}", user.getUsername());

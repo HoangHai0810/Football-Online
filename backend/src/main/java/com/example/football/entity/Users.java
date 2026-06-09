@@ -21,6 +21,8 @@ import java.util.Collections;
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Users implements UserDetails {
 
+    public static final long STARTING_COINS = 50000L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -42,7 +44,7 @@ public class Users implements UserDetails {
 
     @Column(nullable = false)
     @Builder.Default
-    private Long coins = 30000L;
+    private Long coins = STARTING_COINS;
 
     @Builder.Default
     private String clubName = "FC ARENA";
