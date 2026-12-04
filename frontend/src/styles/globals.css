@@ -722,10 +722,14 @@ select.form-input, select.field { appearance: none; }
   .btn-sm, .chip, .sort-tab { min-height: 44px; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .stat-card .stat-card-value, .kpi .val { font-size: 30px; }
-  .squad-header { flex-direction: column; align-items: flex-start !important; gap: 16px; margin-bottom: 20px !important; position: relative; z-index: 50; }
+  .squad-header { flex-direction: column; align-items: flex-start !important; gap: 10px; margin-bottom: 12px !important; position: relative; z-index: 50; }
+  .squad-header .page-title { font-size: 34px !important; }
+  .squad-header .page-subtitle { display: none; }
+  .squad-header .glass > div { padding: 8px 14px !important; }
+  .squad-header .btn { height: 48px !important; }
   .squad-content { flex-direction: column; gap: 24px !important; }
   .pitch-wrapper { width: 100%; overflow-x: auto; padding-bottom: 12px; }
-  .pitch-container { min-width: 320px; height: calc(100dvh - 372px); min-height: 446px !important; }
+  .pitch-container { min-width: 320px; height: calc(100dvh - 385px); min-height: 446px !important; }
   .pitch-container .pc, .pitch-container .pc-empty { --w: 62px !important; }
   .squad-header .btn { flex: 1 1 140px; }
   .quests-grid { grid-template-columns: 1fr !important; }
