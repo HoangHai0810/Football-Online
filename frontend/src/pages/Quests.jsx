@@ -278,7 +278,7 @@ const Quests = () => {
                           style={{ 
                             width: `${Math.min(Math.max(progress, 0), 100)}%`,
                             height: '100%', 
-                            background: isReady ? 'var(--gold)' : 'linear-gradient(90deg, #3b82f6, #a855f7)', 
+                            background: isReady ? 'var(--gold)' : 'var(--lime)', 
                             borderRadius: 3,
                             boxShadow: isReady ? '0 0 10px var(--gold)' : '0 0 10px rgba(168, 85, 247, 0.5)',
                             transition: 'width 0.5s ease-out'

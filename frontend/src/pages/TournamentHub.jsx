@@ -93,9 +93,9 @@ const TournamentHub = () => {
     // Types mapping for visual consistency
     const TOURNAMENT_CONFIG = {
         'LEAGUE': { color: 'var(--blue)', icon: Shield, defaultName: 'Professional League' },
-        'CUP': { color: '#ff4f4f', icon: Zap, defaultName: 'National Cup' },
+        'CUP': { color: '#FF6B5A', icon: Zap, defaultName: 'National Cup' },
         'CONTINENTAL': { color: 'var(--gold)', icon: Trophy, defaultName: 'Champions Masters' },
-        'SUPER_CUP': { color: '#2ecc71', icon: Trophy, defaultName: 'Season Shield' }
+        'SUPER_CUP': { color: '#C6F432', icon: Trophy, defaultName: 'Season Shield' }
     };
 
     return (
@@ -206,7 +206,7 @@ const TournamentHub = () => {
                             </div>
 
                             <div>
-                                <h3 style={{ fontSize: 24, fontFamily: "'Bebas Neue', sans-serif", letterSpacing: 2, marginBottom: 8 }}>
+                                <h3 style={{ fontSize: 24, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: 2, marginBottom: 8 }}>
                                     {tournament.name}
                                 </h3>
                                 <div style={{ display: 'flex', gap: 16 }}>
@@ -253,15 +253,15 @@ const TournamentHub = () => {
                         <motion.div 
                             initial={{ scale: 0.9, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 30 }}
                             style={{
-                                background: 'linear-gradient(180deg, rgba(30, 40, 70, 0.9) 0%, rgba(15, 20, 40, 0.95) 100%)',
+                                background: 'var(--s1)',
                                 border: '1px solid var(--gold)',
                                 borderRadius: 24, padding: 40, width: '100%', maxWidth: 460,
-                                boxShadow: '0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(240,195,45,0.2)'
+                                boxShadow: '0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(242,193,78,0.2)'
                             }}
                         >
                             <div style={{ textAlign: 'center', marginBottom: 24 }}>
                                 <div style={{ fontSize: 48, marginBottom: 12 }}>💰</div>
-                                <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 36, color: 'white', letterSpacing: 2, marginBottom: 8 }}>MATCH REWARDS</h2>
+                                <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 36, color: 'white', letterSpacing: 2, marginBottom: 8 }}>MATCH REWARDS</h2>
                                 <p style={{ color: 'var(--text-muted)' }}>Match completed! Here is your payout:</p>
                             </div>
 
@@ -280,7 +280,7 @@ const TournamentHub = () => {
                                     border: '1px solid rgba(46, 204, 113, 0.3)', marginTop: 8 
                                 }}>
                                     <span style={{ color: 'white', fontWeight: 800, fontSize: 18 }}>TOTAL EARNED</span>
-                                    <span style={{ color: '#2ecc71', fontWeight: 900, fontSize: 18, display: 'flex', alignItems: 'center', gap: 6 }}>
+                                    <span style={{ color: '#C6F432', fontWeight: 900, fontSize: 18, display: 'flex', alignItems: 'center', gap: 6 }}>
                                         +{rewardModal.reward.toLocaleString()} <Coins size={20} color="var(--gold)" />
                                     </span>
                                 </div>

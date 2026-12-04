@@ -4,7 +4,8 @@ import { Helmet } from 'react-helmet-async';
 import api from '../services/api';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import PlayerCard from '../components/PlayerCard';
+import PlayerCard, { PlayerThumb } from '../components/PlayerCard';
+import { Pencil } from 'lucide-react';
 
 const FORMATIONS = {
   '4-3-3': [
@@ -127,10 +128,14 @@ const FORMATIONS = {
 };
 
 const SEASON_COLOR = {
-  ICON: 'linear-gradient(135deg,#f5d020,#c8901a)',
-  TOTY: 'linear-gradient(135deg,#4facfe,#1a3c9e)',
-  LIVE: 'linear-gradient(135deg,#43e97b,#1a9e55)',
-  BASE: 'linear-gradient(135deg,#667eea,#4a2080)',
+  ICON: 'linear-gradient(160deg,#F1E9FF,#9B7BEB)',
+  TOTY: 'linear-gradient(160deg,#B2E5FF,#3E97E0)',
+  LIVE: 'linear-gradient(160deg,#E6FFA0,#9CCB1E)',
+  TOTS: 'linear-gradient(160deg,#C8FFF2,#22B894)',
+  HERO: 'linear-gradient(160deg,#F3D9A4,#96702A)',
+  WORLD_CUP: 'linear-gradient(160deg,#FBE3B9,#D97B4A)',
+  CHAMPIONS_LEAGUE: 'linear-gradient(160deg,#7FB2FF,#173A9E)',
+  BASE: 'linear-gradient(160deg,#F8DE8C,#C9962B)',
 };
 
 const getStatBonus = (level) => {
@@ -212,38 +217,29 @@ const PitchNode = ({ slotInfo, card, onDrop, onSelect, active, sourceSlot }) => 
         style={{ cursor: card ? 'grab' : 'default', display: 'inline-block' }}
       >
         {card ? (
-          <PlayerCard 
-            player={player} 
-            size="mini" 
+          <PlayerCard
+            player={player}
+            size="mini"
             upgradeLevel={card.upgradeLevel}
             isPenalty={isPenalty}
             effectiveOvrOverride={effOvr}
           />
         ) : (
-          <div style={{
-            width: 76, height: 106, borderRadius: 8, background: 'rgba(255,255,255,0.05)',
-            border: '2px dashed rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: 'rgba(255,255,255,0.3)', fontFamily: "'Bebas Neue', sans-serif", fontSize: 24
-          }}>
-             +
+          <div className="pc-empty" style={{ '--w': '84px' }}>
+            <span>+</span>
           </div>
         )}
       </div>
       
-      {!card && (
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, color: 'white', textShadow: '0 1px 4px rgba(0,0,0,0.9)' }}>
-            {slotInfo.pos}
-          </div>
-        </div>
-      )}
-      {card && player.position !== slotInfo.pos && (
-        <div style={{ textAlign: 'center', marginTop: -4 }}>
-          <div style={{ fontSize: 9, color: '#ff4757', fontWeight: 800, background: 'rgba(0,0,0,0.6)', padding: '1px 6px', borderRadius: 4 }}>
-            {slotInfo.pos}
-          </div>
-        </div>
-      )}
+      {(() => {
+        const baseOvr = card ? (card.effectiveOvr || (player.ovr || 0) + getStatBonus(card.upgradeLevel || 1)) : 0;
+        const penalty = card ? Math.max(0, baseOvr - effOvr) : 0;
+        return (
+          <span className={`slot-tag${penalty > 0 ? ' off' : ''}`}>
+            {slotInfo.pos}{penalty > 0 ? ` -${penalty}` : ''}
+          </span>
+        );
+      })()}
     </div>
   );
 };
@@ -424,10 +420,10 @@ const Squad = () => {
   return (
     <div className="page squad-page">
       <Helmet>
-        <title>My Squad — FC Challenge</title>
-        <meta name="description" content={`Manage your Ultimate Team lineup, formations, and tactical setup. Optimize your squad for maximum OVR and climb the FC Challenge rankings.`} />
+        <title>My Squad — Football Online</title>
+        <meta name="description" content={`Manage your Ultimate Team lineup, formations, and tactical setup. Optimize your squad for maximum OVR and climb the Football Online rankings.`} />
       </Helmet>
-      <div className="squad-header" style={{ position: 'relative', zIndex: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32 }}>
+      <div className="squad-header" style={{ position: 'relative', zIndex: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 32 }}>
         <div>
           {editingClub ? (
             <input
@@ -437,12 +433,12 @@ const Squad = () => {
               onBlur={saveClubName}
               onKeyDown={e => e.key === 'Enter' && saveClubName()}
               style={{
-                fontFamily: "'Bebas Neue', sans-serif",
+                fontFamily: "'Barlow Condensed', sans-serif",
                 fontSize: 38,
                 background: 'transparent',
                 border: 'none',
-                borderBottom: '2px solid var(--gold)',
-                color: 'var(--gold)',
+                borderBottom: '2px solid var(--lime)',
+                color: 'var(--lime)',
                 outline: 'none',
                 width: 340,
                 letterSpacing: 2,
@@ -453,25 +449,25 @@ const Squad = () => {
               className="page-title"
               onClick={() => setEditingClub(true)}
               title="Click to rename your club"
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: 'pointer', fontSize: 54 }}
             >
-              {clubName || 'MY'} <span>SQUAD</span> <span style={{ fontSize: 18, opacity: 0.4, verticalAlign: 'middle' }}>✏️</span>
+              {clubName || 'MY'} <span>SQUAD</span> <Pencil size={20} style={{ opacity: 0.4, verticalAlign: 'middle' }} />
             </h1>
           )}
           <p className="page-subtitle">Organize your 11 starters. Drag to swap positions.</p>
         </div>
-        <div style={{ display: 'flex', gap: 12 }}>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <div className="glass" style={{ display: 'flex', padding: '0 4px' }}>
             <div style={{ padding: '12px 20px', borderRight: '1px solid rgba(255,255,255,0.08)', textAlign: 'center' }}>
               <div style={{ fontSize: 9, letterSpacing: 2, color: 'var(--text-muted)', marginBottom: 4 }}>TEAM OVR</div>
-              <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 28, color: 'var(--gold)' }}>{calculateTeamOvr()}</div>
+              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 28, color: 'var(--gold)' }}>{calculateTeamOvr()}</div>
             </div>
             <div 
               style={{ padding: '12px 20px', textAlign: 'center', position: 'relative', cursor: 'pointer' }}
               onClick={() => setShowFormationMenu(!showFormationMenu)}
             >
               <div style={{ fontSize: 9, letterSpacing: 2, color: 'var(--text-muted)', marginBottom: 4 }}>FORMATION</div>
-              <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 28, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 28, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, whiteSpace: 'nowrap' }}>
                 {currentFormation}
                 <span style={{ fontSize: 16 }}>▾</span>
               </div>
@@ -489,7 +485,7 @@ const Squad = () => {
                       key={f}
                       onClick={() => setCurrentFormation(f)}
                       style={{
-                        padding: '12px 16px', fontFamily: "'Bebas Neue', sans-serif", fontSize: 20,
+                        padding: '12px 16px', fontFamily: "'Barlow Condensed', sans-serif", fontSize: 20,
                         color: f === currentFormation ? 'var(--gold)' : 'white',
                         background: f === currentFormation ? 'rgba(255,215,0,0.1)' : 'transparent',
                         textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.05)',
@@ -505,10 +501,10 @@ const Squad = () => {
               )}
             </div>
           </div>
-          <button className="btn btn-gold" onClick={optimizeLineup} style={{ marginRight: 8 }}>
-            ⚡ OPTIMIZE
+          <button className="btn btn-gold" onClick={optimizeLineup} style={{ height: 60 }}>
+            OPTIMIZE
           </button>
-          <button className="btn btn-gold" onClick={saveLineup} disabled={saving}>
+          <button className="btn btn-gold" onClick={saveLineup} disabled={saving} style={{ height: 60 }}>
             {saving ? 'SAVING...' : 'SAVE LINEUP'}
           </button>
         </div>
@@ -549,7 +545,7 @@ const Squad = () => {
                 onClick={() => setActiveTab('lineup')}
                 style={{
                   background: 'transparent', border: 'none', color: activeTab === 'lineup' ? 'var(--gold)' : 'var(--text-muted)',
-                  fontFamily: "'Bebas Neue', sans-serif", fontSize: 16, letterSpacing: 2, cursor: 'pointer',
+                  fontFamily: "'Barlow Condensed', sans-serif", fontSize: 16, letterSpacing: 2, cursor: 'pointer',
                   borderBottom: activeTab === 'lineup' ? '2px solid var(--gold)' : 'none',
                   paddingBottom: 4, transition: 'all 0.2s'
                 }}
@@ -560,7 +556,7 @@ const Squad = () => {
                 onClick={() => setActiveTab('reserve')}
                 style={{
                   background: 'transparent', border: 'none', color: activeTab === 'reserve' ? 'var(--gold)' : 'var(--text-muted)',
-                  fontFamily: "'Bebas Neue', sans-serif", fontSize: 16, letterSpacing: 2, cursor: 'pointer',
+                  fontFamily: "'Barlow Condensed', sans-serif", fontSize: 16, letterSpacing: 2, cursor: 'pointer',
                   borderBottom: activeTab === 'reserve' ? '2px solid var(--gold)' : 'none',
                   paddingBottom: 4, transition: 'all 0.2s'
                 }}
@@ -633,7 +629,8 @@ const Squad = () => {
                       whileHover={{ x: 4 }}
                       style={{ cursor: 'grab' }}
                     >
-                      <div className="ovr-badge" style={{ background: bg, color: 'white', position: 'relative' }}>
+                      <PlayerThumb player={p} />
+                      <div className="ovr-badge" style={{ background: bg, color: '#101A15', position: 'relative' }}>
                         {card.effectiveOvr || p.ovr}
                         {card.upgradeLevel > 0 && (
                           <span style={{ position: 'absolute', top: -4, right: -12, fontSize: 8, background: 'var(--gold)', color: '#000', padding: '0 3px', fontWeight: 900, borderRadius: 2 }}>

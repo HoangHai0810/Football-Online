@@ -52,7 +52,7 @@ const Login = () => {
       <div style={{
         position: 'fixed',
         inset: 0,
-        background: 'radial-gradient(ellipse 50% 70% at 50% 50%, rgba(240,195,45,0.06) 0%, transparent 60%)',
+        background: 'radial-gradient(ellipse 50% 70% at 50% 50%, rgba(242,193,78,0.06) 0%, transparent 60%)',
         pointerEvents: 'none',
       }} />
 
@@ -69,21 +69,26 @@ const Login = () => {
           {/* Top accent */}
           <div style={{
             height: 4,
-            background: 'linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-bright), var(--gold))',
+            background: 'var(--lime)',
           }} />
 
           <div style={{ padding: '40px 40px 44px' }}>
             {/* Logo */}
             <div style={{ textAlign: 'center', marginBottom: 32 }}>
+              <svg viewBox="0 0 32 32" aria-hidden="true" style={{ width: 44, height: 44, margin: '0 auto 14px' }}>
+                <circle cx="16" cy="16" r="15" fill="#C6F432" />
+                <circle cx="16" cy="16" r="5" fill="none" stroke="#0B1A00" strokeWidth="2" />
+                <path d="M16 1v30" stroke="#0B1A00" strokeWidth="2" />
+              </svg>
+              <div className="eyebrow" style={{ marginBottom: 10 }}>Matchday</div>
               <div style={{
-                fontFamily: "'Bebas Neue', sans-serif",
+                fontFamily: "'Barlow Condensed', sans-serif",
                 fontSize: 42,
                 letterSpacing: 4,
-                color: 'var(--gold)',
-                textShadow: '0 0 30px rgba(240,195,45,0.35)',
+                color: 'var(--chalk)',
                 lineHeight: 1,
               }}>
-                FC CHALLENGE
+                FOOTBALL ONLINE
               </div>
               <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, var(--glass-border), transparent)', margin: '16px 0' }} />
             </div>
@@ -92,7 +97,7 @@ const Login = () => {
             <div
               style={{
                 display: 'flex',
-                background: 'rgba(255,255,255,0.04)',
+                background: 'var(--s2)',
                 borderRadius: 10,
                 padding: 4,
                 marginBottom: 28,
@@ -114,12 +119,12 @@ const Login = () => {
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                     background: (tab === 'Register' ? isRegister : !isRegister)
-                      ? 'linear-gradient(135deg, var(--gold), var(--gold-dark))'
+                      ? 'var(--lime)'
                       : 'transparent',
                     color: (tab === 'Register' ? isRegister : !isRegister)
-                      ? '#0a0f1e'
+                      ? '#07120D'
                       : 'var(--text-muted)',
-                    fontFamily: 'Outfit, sans-serif',
+                    fontFamily: 'Barlow, sans-serif',
                   }}
                 >
                   {tab}
@@ -129,9 +134,9 @@ const Login = () => {
 
             {/* Heading */}
             <div style={{ marginBottom: 24, textAlign: 'center' }}>
-              <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 30, letterSpacing: 1, marginBottom: 4 }}>
+              <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 30, letterSpacing: 1, marginBottom: 4 }}>
                 {isRegister ? 'JOIN THE ' : 'BACK TO '}
-                <span style={{ color: 'var(--gold)' }}>ARENA</span>
+                <span style={{ color: 'var(--lime)' }}>ARENA</span>
               </h1>
               <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
                 {isRegister ? 'Start your management career today.' : 'Manage your club and dominate the league.'}
@@ -276,7 +281,7 @@ const Login = () => {
                 fontWeight: 700,
                 letterSpacing: 0.5,
                 textDecoration: 'none',
-                fontFamily: 'Outfit, sans-serif',
+                fontFamily: 'Barlow, sans-serif',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
@@ -302,7 +307,7 @@ const Login = () => {
             <div style={{ textAlign: 'center', marginTop: 20, fontSize: 13, color: 'var(--text-muted)' }}>
               {isRegister ? 'Already have an account? ' : "Don't have an account? "}
               <button
-                style={{ color: 'var(--gold)', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Outfit, sans-serif', fontSize: 13 }}
+                style={{ color: 'var(--lime)', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Barlow, sans-serif', fontSize: 13 }}
                 onClick={() => { setIsRegister(v => !v); setError(''); }}
               >
                 {isRegister ? 'Login here' : 'Register now'}

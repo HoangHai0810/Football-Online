@@ -21,7 +21,7 @@ const SuccessMeter = ({ rate }) => {
             flex: 1, height: 8, 
             borderRadius: 4, 
             background: rate >= s ? 'var(--gold)' : 'rgba(255,255,255,0.1)',
-            boxShadow: rate >= s ? '0 0 10px rgba(240,195,45,0.3)' : 'none',
+            boxShadow: rate >= s ? '0 0 10px rgba(242,193,78,0.3)' : 'none',
             transition: 'all 0.3s ease'
           }} 
         />
@@ -93,16 +93,16 @@ const StadiumStage = () => (
       initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
       style={{
         width: 400, height: 60,
-        background: 'linear-gradient(to bottom, #1a2a4a, #0a1020)',
+        background: 'linear-gradient(to bottom, #12271D, #0D1C15)',
         clipPath: 'polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%)',
-        borderTop: '2px solid rgba(240,195,45,0.5)',
+        borderTop: '2px solid rgba(242,193,78,0.5)',
         boxShadow: '0 -20px 40px rgba(0,0,0,0.5)',
         position: 'relative'
       }}
     >
       <div style={{
         position: 'absolute', inset: 0,
-        background: 'repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(240,195,45,0.05) 10px, rgba(240,195,45,0.05) 20px)'
+        background: 'repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(242,193,78,0.05) 10px, rgba(242,193,78,0.05) 20px)'
       }} />
       <div style={{
         position: 'absolute', top: 5, left: '50%', transform: 'translateX(-50%)',
@@ -344,18 +344,18 @@ const Upgrade = () => {
           display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 40px', alignItems: 'center',
           padding: '10px 16px', borderRadius: 8, gap: 12,
           border: isSelected ? '1px solid var(--gold)' : '1px solid rgba(255,255,255,0.05)',
-          background: isSelected ? 'rgba(240,195,45,0.1)' : 'transparent',
+          background: isSelected ? 'rgba(242,193,78,0.1)' : 'transparent',
           cursor: 'pointer', marginBottom: 4, transition: 'all 0.2s'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ fontWeight: 700, fontSize: 14 }}>{card.template.name}</div>
-          {hasJump && <Zap size={14} color="#a855f7" fill="#a855f7" style={{ filter: 'drop-shadow(0 0 5px #a855f7)' }} />}
+          {hasJump && <Zap size={14} color="#C6F432" fill="#C6F432" style={{ filter: 'drop-shadow(0 0 5px #C6F432)' }} />}
           {isStarter && (
             <span style={{ fontSize: 8, background: 'var(--gold)', color: '#000', padding: '1px 4px', borderRadius: 4, fontWeight: 900 }}>LINEUP</span>
           )}
         </div>
-        <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 20, color: 'var(--gold)' }}>
+        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 20, color: 'var(--gold)' }}>
           {(card.template.ovr || 0) + getStatBonus(card.upgradeLevel)}
         </div>
         <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.8 }}>{card.template.season}</div>
@@ -393,21 +393,21 @@ const Upgrade = () => {
               <PlayerCard player={targetCard.template} size="large" upgradeLevel={targetCard.upgradeLevel} />
               <motion.div animate={{ opacity: [0, 0.8, 0], scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1 }} style={{ position: 'absolute', inset: -20, borderRadius: '50%', background: 'radial-gradient(circle, var(--gold) 0%, transparent 70%)', zIndex: -1 }} />
             </motion.div>
-            <h2 style={{ marginTop: 40, letterSpacing: 8, color: 'var(--gold)', fontFamily: "'Bebas Neue', sans-serif", fontSize: 32 }}>UPGRADING...</h2>
+            <h2 style={{ marginTop: 40, letterSpacing: 8, color: 'var(--gold)', fontFamily: "'Barlow Condensed', sans-serif", fontSize: 32 }}>UPGRADING...</h2>
             <div className="desktop-only-hint" style={{ marginTop: 20, color: 'var(--text-muted)', fontSize: 12, letterSpacing: 2 }}>PRESS <kbd style={{ background: 'rgba(255,255,255,0.1)', padding: '2px 8px', borderRadius: 4 }}>SPACE</kbd> TO SKIP</div>
           </motion.div>
         )}
         {phase === 'result' && result && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ position: 'fixed', inset: 0, zIndex: 101, background: result.success ? 'radial-gradient(circle at center, #1a3a5a 0%, #060b1a 80%)' : 'radial-gradient(circle at center, #3a1a1a 0%, #060b1a 80%)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ position: 'fixed', inset: 0, zIndex: 101, background: result.success ? 'radial-gradient(circle at center, #14301F 0%, #07120D 80%)' : 'radial-gradient(circle at center, #3a1a1a 0%, #07120D 80%)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
             {result.success && <><LightBeams /><CeremonyFlames level={ceremonyStage === 'final' ? result.card.upgradeLevel : result.intermediateLevel} /><PyroFountain side="left" /><PyroFountain side="right" /><StadiumStage /></>}
             <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', width: '100%', maxWidth: 1200 }}>
               {result.success ? (
                 <>
                   <motion.div initial={{ opacity: 0, scale: 0.5, y: -50 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ type: 'spring', damping: 15 }} style={{ marginBottom: 10 }}>
-                    <div style={{ display: 'inline-block', padding: '4px 24px', borderRadius: 4, background: result.criticalSuccess && ceremonyStage === 'final' ? '#a855f7' : 'var(--gold)', color: result.criticalSuccess && ceremonyStage === 'final' ? '#fff' : '#000', fontWeight: 900, fontSize: 32, marginBottom: 16, fontFamily: "'Bebas Neue', sans-serif", boxShadow: result.criticalSuccess && ceremonyStage === 'final' ? '0 0 20px #a855f7' : 'none', transition: 'all 0.5s ease' }}>
+                    <div style={{ display: 'inline-block', padding: '4px 24px', borderRadius: 4, background: result.criticalSuccess && ceremonyStage === 'final' ? '#C6F432' : 'var(--gold)', color: result.criticalSuccess && ceremonyStage === 'final' ? '#fff' : '#000', fontWeight: 900, fontSize: 32, marginBottom: 16, fontFamily: "'Barlow Condensed', sans-serif", boxShadow: result.criticalSuccess && ceremonyStage === 'final' ? '0 0 20px #C6F432' : 'none', transition: 'all 0.5s ease' }}>
                       +{ceremonyStage === 'final' ? result.card.upgradeLevel : result.intermediateLevel}
                     </div>
-                    <h1 style={{ fontSize: ceremonyStage === 'final' && result.criticalSuccess ? 96 : 84, color: ceremonyStage === 'final' && result.criticalSuccess ? '#a855f7' : '#fff', margin: 0, fontFamily: "'Bebas Neue', sans-serif", letterSpacing: 4, textShadow: ceremonyStage === 'final' && result.criticalSuccess ? '0 0 40px rgba(168,85,247,0.6)' : '0 0 30px rgba(255,255,255,0.3)', transition: 'all 0.5s ease' }}>
+                    <h1 style={{ fontSize: ceremonyStage === 'final' && result.criticalSuccess ? 96 : 84, color: ceremonyStage === 'final' && result.criticalSuccess ? '#C6F432' : '#fff', margin: 0, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: 4, textShadow: ceremonyStage === 'final' && result.criticalSuccess ? '0 0 40px rgba(198,244,50,0.6)' : '0 0 30px rgba(255,255,255,0.3)', transition: 'all 0.5s ease' }}>
                       {ceremonyStage === 'checking' ? 'CHECKING CRITICAL JUMP...' : (ceremonyStage === 'final' && result.criticalSuccess ? 'CRITICAL JUMP!' : (ceremonyStage === 'final' && result.hasJumpChance ? 'JUMP FAILED' : 'UPGRADE SUCCESSFUL'))}
                     </h1>
                   </motion.div>
@@ -415,13 +415,13 @@ const Upgrade = () => {
                     <motion.div animate={{ scale: ceremonyStage === 'final' && result.criticalSuccess ? 1.05 : 1, filter: ceremonyStage === 'checking' ? 'brightness(1.2) contrast(1.1)' : 'brightness(1) contrast(1)' }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
                       <PlayerCard player={result.card.template} size="large" upgradeLevel={ceremonyStage === 'final' ? result.card.upgradeLevel : result.intermediateLevel} showPurpleAura={ceremonyStage === 'final' && result.criticalSuccess} isFlickeringPurple={ceremonyStage === 'checking'} />
                     </motion.div>
-                    <div style={{ position: 'absolute', inset: -100, borderRadius: '50%', background: ceremonyStage === 'final' && result.criticalSuccess ? 'radial-gradient(circle, rgba(168,85,247,0.3) 0%, transparent 70%)' : 'radial-gradient(circle, rgba(240,195,45,0.2) 0%, transparent 70%)', zIndex: -1, transition: 'all 1s ease' }} />
+                    <div style={{ position: 'absolute', inset: -100, borderRadius: '50%', background: ceremonyStage === 'final' && result.criticalSuccess ? 'radial-gradient(circle, rgba(198,244,50,0.3) 0%, transparent 70%)' : 'radial-gradient(circle, rgba(242,193,78,0.2) 0%, transparent 70%)', zIndex: -1, transition: 'all 1s ease' }} />
                   </motion.div>
                 </>
               ) : (
                 <>
                   <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} style={{ textAlign: 'center', marginBottom: 40 }}>
-                    <h1 style={{ fontSize: 100, color: '#ff4757', margin: 0, fontFamily: "'Bebas Neue', sans-serif", letterSpacing: 6, textShadow: '0 0 50px rgba(255,71,87,0.4)' }}>FAILED</h1>
+                    <h1 style={{ fontSize: 100, color: '#FF6B5A', margin: 0, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: 6, textShadow: '0 0 50px rgba(255,71,87,0.4)' }}>FAILED</h1>
                     <p style={{ letterSpacing: 4, color: 'var(--text-muted)', fontWeight: 700, fontSize: 20 }}>LEVEL DROPPED TO +{result.card.upgradeLevel}</p>
                   </motion.div>
                   <div style={{ filter: 'grayscale(1) brightness(0.6)', transform: 'rotateX(20deg)' }}>
@@ -476,7 +476,7 @@ const Upgrade = () => {
                     <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>TARGET PLAYER</div>
                     <PlayerCard player={targetCard.template} size="large" upgradeLevel={targetCard.upgradeLevel} />
                     <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 26 }}>{targetCard.template?.name}</div>
+                      <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 26 }}>{targetCard.template?.name}</div>
                       <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>Effective OVR: <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{(targetCard.template?.ovr || 0) + getStatBonus(targetCard.upgradeLevel)}</span></div>
                       <button className="btn btn-glass btn-sm" onClick={() => { setTargetCard(null); setMaterialCards([]); }}>SELECT OTHER PLAYER</button>
                     </div>
@@ -508,9 +508,9 @@ const Upgrade = () => {
                                 <div style={{
                                   position: 'absolute', top: 4, left: 4,
                                   width: 18, height: 18, borderRadius: '50%',
-                                  background: '#a855f7', display: 'flex',
+                                  background: '#C6F432', display: 'flex',
                                   alignItems: 'center', justifyContent: 'center',
-                                  boxShadow: '0 0 10px rgba(168,85,247,0.5)', zIndex: 2
+                                  boxShadow: '0 0 10px rgba(198,244,50,0.5)', zIndex: 2
                                 }}>
                                   <Zap size={10} color="#fff" fill="#fff" />
                                 </div>
@@ -531,7 +531,7 @@ const Upgrade = () => {
             </div>
 
             {targetCard && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass" style={{ padding: 24, borderRadius: 20, border: '1px solid rgba(240,195,45,0.2)' }}>
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass" style={{ padding: 24, borderRadius: 20, border: '1px solid rgba(242,193,78,0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 11, letterSpacing: 2, color: 'var(--text-muted)', marginBottom: 4 }}>UPGRADE SUCCESS PROBABILITY</div>
@@ -540,7 +540,7 @@ const Upgrade = () => {
                   </div>
                   <div style={{ textAlign: 'center', paddingLeft: 24 }}>
                     <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>IF SUCCESS</div>
-                    <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 44, color: '#4ade80', lineHeight: 1 }}>+{(targetCard.upgradeLevel || 1) + 1}</div>
+                    <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 44, color: '#4ade80', lineHeight: 1 }}>+{(targetCard.upgradeLevel || 1) + 1}</div>
                   </div>
                 </div>
                 <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginBottom: 16, fontStyle: 'italic' }}>* If upgrade fails, the card level may decrease.</div>

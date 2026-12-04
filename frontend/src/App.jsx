@@ -16,16 +16,34 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { Toaster } from 'react-hot-toast';
 import AiAssistant from './components/AiAssistant';
 import TopUpModal from './components/TopUpModal';
-import { Plus } from 'lucide-react';
+import { Plus, Home, Users, ArrowLeftRight, Package, LayoutGrid } from 'lucide-react';
 import './styles/globals.css';
 
-const COINS_KEY = 'fc_coins';
+const BrandMark = () => (
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="16" r="15" fill="#C6F432" />
+    <circle cx="16" cy="16" r="5" fill="none" stroke="#0B1A00" strokeWidth="2" />
+    <path d="M16 1v30" stroke="#0B1A00" strokeWidth="2" />
+  </svg>
+);
 
 const NavLink = ({ to, label }) => {
   const location = useLocation();
-  const isActive = location.pathname === to || (to === '/dashboard' && location.pathname === '/');
+  const isActive = location.pathname === to || (to === '/dashboard' && location.pathname === '/')
+    || (to === '/tournaments' && location.pathname.startsWith('/tournaments'));
   return (
     <Link to={to} className={`nav-link${isActive ? ' active' : ''}`}>
+      {label}
+    </Link>
+  );
+};
+
+const TabLink = ({ to, label, icon: Icon }) => {
+  const location = useLocation();
+  const isActive = location.pathname === to || (to === '/dashboard' && location.pathname === '/');
+  return (
+    <Link to={to} className={isActive ? 'on' : ''} aria-label={label}>
+      <Icon size={22} />
       {label}
     </Link>
   );
@@ -40,6 +58,7 @@ const Navbar = () => {
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
   const coins = user?.coins || 0;
+  const initials = (user?.username || user?.email || 'FO').slice(0, 2).toUpperCase();
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard' },
@@ -55,7 +74,10 @@ const Navbar = () => {
   return (
     <>
       <nav className="navbar">
-        <Link to="/dashboard" className="navbar-brand">FC CHALLENGE</Link>
+        <Link to="/dashboard" className="navbar-brand">
+          <BrandMark />
+          Football Online
+        </Link>
 
         <div className="navbar-links">
           <NavLink to="/dashboard" label="Dashboard" />
@@ -75,19 +97,21 @@ const Navbar = () => {
         <div className="navbar-right">
           {isAuthenticated ? (
             <>
-              <div 
-                className="coins-badge" 
+              <button
+                type="button"
+                className="coins-badge"
                 onClick={() => setShowTopUp(true)}
-                style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                aria-label="Top up coins"
               >
-                <span className="coin-icon">₡</span>
-                <span className="coins-value">{coins.toLocaleString()}</span>
-                <Plus size={14} color="#00ff00" style={{ marginLeft: 2 }} />
-              </div>
-              <button onClick={logout} className="btn btn-glass btn-sm navbar-logout">LOGOUT</button>
+                <i className="coin-ic" />
+                <span>{coins.toLocaleString()}</span>
+                <span className="coins-plus"><Plus size={16} /></span>
+              </button>
+              <div className="navbar-avatar" aria-hidden="true">{initials}</div>
+              <button onClick={logout} className="btn btn-ghost btn-sm navbar-logout">Logout</button>
             </>
           ) : (
-            <Link to="/login" className="btn btn-gold btn-sm">LOGIN</Link>
+            <Link to="/login" className="btn btn-lime btn-sm">Login</Link>
           )}
           <button
             className="mobile-menu-btn"
@@ -100,6 +124,19 @@ const Navbar = () => {
           </button>
         </div>
       </nav>
+
+      {isAuthenticated && (
+        <nav className="tabbar" aria-label="Main">
+          <TabLink to="/dashboard" label="Home" icon={Home} />
+          <TabLink to="/squad" label="Squad" icon={Users} />
+          <TabLink to="/market" label="Market" icon={ArrowLeftRight} />
+          <TabLink to="/packs" label="Packs" icon={Package} />
+          <button type="button" onClick={() => setMobileOpen(true)} aria-label="More">
+            <LayoutGrid size={22} />
+            More
+          </button>
+        </nav>
+      )}
 
       <TopUpModal isOpen={showTopUp} onClose={() => setShowTopUp(false)} />
 
@@ -117,8 +154,8 @@ const Navbar = () => {
             </Link>
           ))}
           {isAuthenticated && (
-            <button className="btn btn-glass btn-sm" style={{ marginTop: 16, width: '100%' }}
-              onClick={() => { logout(); setMobileOpen(false); }}>LOGOUT</button>
+            <button className="btn btn-ghost btn-sm" style={{ marginTop: 16, width: '100%' }}
+              onClick={() => { logout(); setMobileOpen(false); }}>Logout</button>
           )}
         </div>
       </div>
@@ -132,24 +169,24 @@ const App = () => {
       <Router>
         <div style={{ minHeight: '100vh' }}>
           <Navbar />
-          <Toaster 
+          <Toaster
             position="top-center"
             toastOptions={{
               style: {
-                background: 'rgba(10, 15, 30, 0.85)',
-                backdropFilter: 'blur(12px)',
-                color: '#fff',
-                border: '1px solid rgba(240,195,45,0.2)',
-                fontFamily: "'Inter', sans-serif",
+                background: '#0D1C15',
+                color: '#EAF3EC',
+                border: '1px solid rgba(234,243,236,0.24)',
+                fontFamily: "'Barlow', sans-serif",
                 fontSize: '14px',
+                borderRadius: '10px',
               },
               success: {
-                iconTheme: { primary: '#f0c32d', secondary: '#0a0f1e' },
-                style: { border: '1px solid rgba(240,195,45,0.4)' }
+                iconTheme: { primary: '#C6F432', secondary: '#0B1A00' },
+                style: { border: '1px solid rgba(198,244,50,0.5)' }
               },
               error: {
-                iconTheme: { primary: '#ff4d4d', secondary: '#0a0f1e' },
-                style: { border: '1px solid rgba(255,77,77,0.4)' }
+                iconTheme: { primary: '#FF6B5A', secondary: '#2B0500' },
+                style: { border: '1px solid rgba(255,107,90,0.5)' }
               }
             }}
           />
@@ -166,6 +203,7 @@ const App = () => {
             <Route path="/tournaments/:id" element={<PrivateRoute><Tournaments /></PrivateRoute>} />
             <Route path="/trophies" element={<PrivateRoute><Trophies /></PrivateRoute>} />
             <Route path="/upgrade" element={<PrivateRoute><Upgrade /></PrivateRoute>} />
+            <Route path="*" element={<Dashboard />} />
           </Routes>
           <AiAssistant />
         </div>

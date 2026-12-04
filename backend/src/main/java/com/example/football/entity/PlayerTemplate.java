@@ -48,6 +48,10 @@ public class PlayerTemplate {
     @Column(nullable = true)
     private String club;
 
+    /** Player photo (transparent cutout where available); null = illustrated fallback in the UI. */
+    @Column(nullable = true, length = 512)
+    private String imageUrl;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Season season;

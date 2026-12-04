@@ -79,7 +79,7 @@ const QuickCard = ({ to, icon: Icon, title, desc, color, i }) => (
           <Icon size={24} color={color} />
         </div>
         <div>
-          <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 22, letterSpacing: 2, marginBottom: 4 }}>
+          <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, letterSpacing: 2, marginBottom: 4 }}>
             {title}
           </div>
           <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{desc}</div>
@@ -193,7 +193,8 @@ const Dashboard = () => {
   if (!isAuthenticated) {
     return (
       <div className="page" style={{ textAlign: 'center', paddingTop: 100 }}>
-        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 64, color: 'var(--gold)' }}>WELCOME TO THE ARENA</h1>
+        <div className="eyebrow" style={{ marginBottom: 16 }}>Matchday</div>
+        <h1 className="disp" style={{ fontSize: 'clamp(48px, 8vw, 84px)' }}>Football Online</h1>
         <p style={{ color: 'var(--text-muted)', marginBottom: 32 }}>Please login to manage your squad and compete.</p>
         <Link to="/login" className="btn btn-gold btn-lg">LOGIN NOW</Link>
       </div>
@@ -208,25 +209,25 @@ const Dashboard = () => {
   ];
 
   const quickLinks = [
-    { to: '/squad', icon: Users, title: 'MY SQUAD', desc: 'Manage your 11 starters, formations, and tactical setup.', color: '#40c4ff' },
-    { to: '/packs', icon: Package, title: 'OPEN PACKS', desc: 'Try your luck with elite player packs — ICON guaranteed.', color: '#f0c32d' },
-    { to: '/market', icon: ShoppingCart, title: 'TRANSFER MARKET', desc: 'Browse and recruit world-class talents for your club.', color: '#00e676' },
-    { to: '/trophies', icon: Trophy, title: 'TROPHIES', desc: 'View your achievements, streaks, and season ranking.', color: '#ff6b6b' },
+    { to: '/squad', icon: Users, title: 'MY SQUAD', desc: 'Manage your 11 starters, formations, and tactical setup.', color: '#5BC0FF' },
+    { to: '/packs', icon: Package, title: 'OPEN PACKS', desc: 'Try your luck with elite player packs — ICON guaranteed.', color: '#F2C14E' },
+    { to: '/market', icon: ShoppingCart, title: 'TRANSFER MARKET', desc: 'Browse and recruit world-class talents for your club.', color: '#C6F432' },
+    { to: '/trophies', icon: Trophy, title: 'TROPHIES', desc: 'View your achievements, streaks, and season ranking.', color: '#FF6B5A' },
   ];
 
   return (
     <div className="page">
       <Helmet>
-        <title>Dashboard — FC Challenge</title>
-        <meta name="description" content={`Welcome back, Manager ${user?.username || ''}. Track your squad OVR, club balance, and prepare for the next fixture in your FC Challenge career.`} />
+        <title>Dashboard — Football Online</title>
+        <meta name="description" content={`Welcome back, Manager ${user?.username || ''}. Track your squad OVR, club balance, and prepare for the next fixture in your Football Online career.`} />
       </Helmet>
       
       <style>
         {`
           @keyframes pulseGold {
-            0% { box-shadow: 0 0 0 0 rgba(240, 195, 45, 0.4); }
-            70% { box-shadow: 0 0 0 20px rgba(240, 195, 45, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(240, 195, 45, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(242, 193, 78, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0); }
           }
           .pulse-gold {
             animation: pulseGold 2s infinite;
@@ -247,7 +248,8 @@ const Dashboard = () => {
           padding: '12px 0 20px',
           position: 'relative',
           display: 'flex',
-          alignItems: 'baseline',
+          alignItems: 'flex-end',
+          flexWrap: 'wrap',
           gap: 16,
           borderBottom: '1px solid rgba(255,255,255,0.05)',
           marginBottom: 24
@@ -257,16 +259,23 @@ const Dashboard = () => {
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'radial-gradient(ellipse 40% 100% at 0% 50%, rgba(240,195,45,0.08) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse 40% 100% at 0% 50%, rgba(242,193,78,0.08) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
-        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 42, letterSpacing: 2, lineHeight: 1, margin: 0 }}>
-          YOUR <span style={{ color: 'var(--gold)', textShadow: '0 0 40px rgba(240,195,45,0.4)' }}>MANAGER</span> HUB
-        </h1>
-        <p style={{ fontSize: 13, color: 'var(--text-secondary)', fontWeight: 500, margin: 0, opacity: 0.7 }}>
-          Ultimate Squad Operations — Season {career?.currentSeason} • Rank {statsData?.rank || '--'}
-        </p>
+        <div style={{ flex: 1, minWidth: 240 }}>
+          <div className="eyebrow" style={{ marginBottom: 12 }}>Manager hub</div>
+          <h1 className="disp" style={{ fontSize: 'clamp(40px, 6vw, 72px)', margin: 0 }}>
+            {user?.clubName || user?.username || 'Your Club'}
+          </h1>
+          <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '10px 0 0' }}>
+            Season {career?.currentSeason} • Rank {statsData?.rank || '--'}
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <Link to="/quests" className="btn btn-ghost">Quests</Link>
+          <Link to="/packs" className="btn btn-lime">Open packs</Link>
+        </div>
       </motion.div>
 
       {/* FIRST ACTION / EARLY DOPAMINE (New User Flow) */}
@@ -274,18 +283,17 @@ const Dashboard = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           style={{
-            background: 'linear-gradient(135deg, rgba(240,195,45,0.15) 0%, rgba(240,195,45,0.02) 100%)',
-            border: '1px solid rgba(240,195,45,0.4)', borderRadius: 24, padding: '32px 40px', marginBottom: 32,
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24,
-            boxShadow: '0 0 40px rgba(240,195,45,0.1)'
+            background: 'var(--s1)',
+            border: '1px solid var(--line)', borderLeft: '4px solid var(--gold)', borderRadius: 16, padding: '24px 28px', marginBottom: 32,
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24
           }}
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-              <span style={{ background: 'var(--gold)', color: '#000', padding: '4px 12px', borderRadius: 12, fontSize: 12, fontWeight: 900, letterSpacing: 1 }}>WELCOME BONUS</span>
+              <span className="tag tag-gold">Welcome bonus</span>
             </div>
-            <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 40, color: 'var(--gold)', margin: 0, letterSpacing: 1, textShadow: '0 0 20px rgba(240,195,45,0.3)' }}>
-              🎁 CLAIM YOUR FREE STARTER PACK
+            <h2 className="disp" style={{ fontSize: 36, margin: 0 }}>
+              Claim your free starter pack
             </h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: 16, margin: '8px 0 0 0', maxWidth: 600 }}>
               Kickstart your managerial career! Open your very first pack to discover your captain and build your squad foundation.
@@ -299,25 +307,24 @@ const Dashboard = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           style={{
-            background: 'linear-gradient(135deg, rgba(64,196,255,0.15) 0%, rgba(64,196,255,0.02) 100%)',
-            border: '1px solid rgba(64,196,255,0.4)', borderRadius: 24, padding: '32px 40px', marginBottom: 32,
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24,
-            boxShadow: '0 0 40px rgba(64,196,255,0.1)'
+            background: 'var(--s1)',
+            border: '1px solid var(--line)', borderLeft: '4px solid var(--lime)', borderRadius: 16, padding: '24px 28px', marginBottom: 32,
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24
           }}
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-              <span style={{ background: 'var(--info)', color: '#000', padding: '4px 12px', borderRadius: 12, fontSize: 12, fontWeight: 900, letterSpacing: 1 }}>ACTION REQUIRED</span>
+              <span className="tag tag-lime">Action required</span>
             </div>
-            <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 40, color: 'var(--info)', margin: 0, letterSpacing: 1, textShadow: '0 0 20px rgba(64,196,255,0.3)' }}>
-              ⚡ ASSEMBLE YOUR SQUAD
+            <h2 className="disp" style={{ fontSize: 36, margin: 0 }}>
+              Assemble your squad
             </h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: 16, margin: '8px 0 0 0', maxWidth: 600 }}>
               You don't have a full starting 11 yet. Assign players to your lineup to start competing in matches!
             </p>
           </div>
-          <Link to="/squad" className="btn" style={{ background: 'var(--info)', color: '#000', padding: '16px 40px', borderRadius: 8, fontWeight: 700, fontSize: 18, boxShadow: '0 4px 20px rgba(64,196,255,0.3)' }}>
-            <Users size={24} /> GO TO SQUAD
+          <Link to="/squad" className="btn btn-lime btn-lg">
+            <Users size={22} /> Fix squad
           </Link>
         </motion.div>
       ) : null}
@@ -336,15 +343,15 @@ const Dashboard = () => {
                 className="balance-card-row"
                 style={{
                 padding: '32px 40px',
-                background: 'linear-gradient(135deg, rgba(240,195,45,0.1) 0%, rgba(10,18,40,0.3) 100%)',
-                border: '1px solid rgba(240, 195, 45, 0.2)',
-                borderRadius: 20,
+                background: 'var(--s1)',
+                border: '1px solid var(--line)',
+                borderRadius: 16,
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24,
                 }}
             >
                 <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 8, fontWeight: 600 }}>Account Balance</div>
-                    <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 42, color: 'var(--gold)' }}>
+                    <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 42, color: 'var(--gold)' }}>
                         <motion.span 
                             className="stat-value-animated"
                             key={statsData?.coins}
@@ -363,8 +370,9 @@ const Dashboard = () => {
             </motion.div>
         </div>
 
-        {/* Right Column: Match Center */}
-        <motion.div custom={6} initial="hidden" animate="visible" variants={fadeUp} className="glass" style={{ borderRadius: 24, padding: 32, position: 'relative', overflow: 'hidden' }}>
+        {/* Right Column: Match Center + Squad pulse */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <motion.div custom={6} initial="hidden" animate="visible" variants={fadeUp} className="glass" style={{ borderRadius: 16, padding: 28, position: 'relative', overflow: 'hidden' }}>
             <div style={{ fontSize: 12, letterSpacing: 2, fontWeight: 800, color: 'var(--gold)', marginBottom: 24, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Clock size={16} /> NEXT FIXTURE
             </div>
@@ -381,7 +389,7 @@ const Dashboard = () => {
                                 <div className="team-badge-name" style={{ fontSize: 12, marginTop: 8 }}>{nextFixture.homeIsUser ? (user.clubName || "YOUR CLUB") : nextFixture.homeAiClub.name}</div>
                             </div>
                             
-                            <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 24, opacity: 0.3, marginTop: 14 }}>VS</div>
+                            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 24, opacity: 0.3, marginTop: 14 }}>VS</div>
                             
                             <div className="team-badge-premium" style={{ width: 110 }}>
                                 <div className={`team-badge-circle ${nextFixture.awayIsUser ? 'user-team' : ''}`} style={{ width: 56, height: 56, fontSize: 24 }}>
@@ -422,11 +430,44 @@ const Dashboard = () => {
                     }}>
                         <Trophy size={40} />
                     </div>
-                    <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 24, letterSpacing: 1, marginBottom: 8 }}>No Matches Scheduled</div>
+                    <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 24, letterSpacing: 1, marginBottom: 8 }}>No Matches Scheduled</div>
                     <div style={{ fontSize: 13, maxWidth: 200, margin: '0 auto' }}>Check tournaments to see your full season calendar.</div>
                 </div>
             )}
         </motion.div>
+
+        {squadCards.length > 0 && (() => {
+          const lineAvg = (positions) => {
+            const rows = squadCards.filter(c => positions.includes(c.template?.position));
+            if (!rows.length) return null;
+            const total = rows.reduce((sum, c) => sum + (c.effectiveOvr || c.template?.ovr || 0), 0);
+            return Math.round(total / rows.length);
+          };
+          const pulse = [
+            { label: 'Attack', value: lineAvg(['ST', 'CF', 'LW', 'RW', 'LF', 'RF']) },
+            { label: 'Midfield', value: lineAvg(['CDM', 'CM', 'CAM', 'LM', 'RM']) },
+            { label: 'Defence', value: lineAvg(['CB', 'LB', 'RB', 'LWB', 'RWB']) },
+            { label: 'Goalkeeper', value: lineAvg(['GK']) },
+          ].filter(row => row.value !== null);
+          if (!pulse.length) return null;
+          return (
+            <motion.div custom={7} initial="hidden" animate="visible" variants={fadeUp} className="panel" style={{ padding: 28 }}>
+              <div className="eyebrow" style={{ marginBottom: 20 }}>Squad pulse</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                {pulse.map(row => (
+                  <div key={row.label}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
+                      <span className="label" style={{ margin: 0 }}>{row.label}</span>
+                      <b className="num" style={{ fontSize: 22 }}>{row.value}</b>
+                    </div>
+                    <div className="bar"><i style={{ width: `${Math.min(100, row.value)}%` }} /></div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          );
+        })()}
+        </div>
       </div>
 
       <div className="quick-links-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>

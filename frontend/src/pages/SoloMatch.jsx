@@ -104,7 +104,7 @@ const SoloMatch = () => {
                     background: 'rgba(255,255,255,0.05)',
                     border: '1px solid rgba(255,255,255,0.2)',
                     color: 'white',
-                    fontFamily: "'Bebas Neue', sans-serif",
+                    fontFamily: "'Barlow Condensed', sans-serif",
                     fontSize: 24,
                     textAlign: 'center',
                     width: '100%',
@@ -117,7 +117,7 @@ const SoloMatch = () => {
                   onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.2)'}
                 />
               ) : (
-                <h3 style={{ fontSize: 24, fontFamily: "'Bebas Neue', sans-serif" }}>{teamName || "MY TEAM"}</h3>
+                <h3 style={{ fontSize: 24, fontFamily: "'Barlow Condensed', sans-serif" }}>{teamName || "MY TEAM"}</h3>
               )}
               <div style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>OVR: {userTeamOvr}</div>
             </div>
@@ -125,9 +125,9 @@ const SoloMatch = () => {
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
               <div style={{ fontSize: 12, letterSpacing: 4, color: 'var(--gold)', fontWeight: 700 }}>MATCH TIME</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-                <div style={{ fontSize: 72, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1 }}>{homeScore}</div>
+                <div style={{ fontSize: 72, fontFamily: "'Barlow Condensed', sans-serif", lineHeight: 1 }}>{homeScore}</div>
                 <div style={{ fontSize: 40, opacity: 0.3 }}>:</div>
-                <div style={{ fontSize: 72, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1 }}>{awayScore}</div>
+                <div style={{ fontSize: 72, fontFamily: "'Barlow Condensed', sans-serif", lineHeight: 1 }}>{awayScore}</div>
               </div>
               <div style={{ background: 'rgba(255,255,255,0.1)', padding: '4px 12px', borderRadius: 20, fontSize: 14, fontWeight: 700 }}>
                 {matchState === 'lobby' ? 'PRE-MATCH' : currentMinute + "'"}
@@ -138,7 +138,7 @@ const SoloMatch = () => {
               <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'rgba(255,255,255,0.05)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Zap size={40} color="var(--red)" />
               </div>
-              <h3 style={{ fontSize: 24, fontFamily: "'Bebas Neue', sans-serif" }}>{botTeam.name}</h3>
+              <h3 style={{ fontSize: 24, fontFamily: "'Barlow Condensed', sans-serif" }}>{botTeam.name}</h3>
               <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>OVR: {botTeam.ovr}</div>
             </div>
           </div>
@@ -166,7 +166,7 @@ const SoloMatch = () => {
                       animate={{ opacity: 1, x: 0 }}
                       style={{ 
                         padding: '12px 16px', 
-                        background: event.isGoal ? 'rgba(240,195,45,0.1)' : 'rgba(255,255,255,0.03)',
+                        background: event.isGoal ? 'rgba(242,193,78,0.1)' : 'rgba(255,255,255,0.03)',
                         borderLeft: `3px solid ${event.isGoal ? 'var(--gold)' : 'rgba(255,255,255,0.2)'}`,
                         borderRadius: '0 8px 8px 0'
                       }}
@@ -183,7 +183,7 @@ const SoloMatch = () => {
           
           {matchState === 'finished' && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} style={{ marginTop: 24, textAlign: 'center' }}>
-              <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 32, color: 'var(--gold)', marginBottom: 16 }}>
+              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 32, color: 'var(--gold)', marginBottom: 16 }}>
                 FULL TIME REAP
               </h2>
               <div style={{ display: 'flex', justifyContent: 'center', gap: 16 }}>

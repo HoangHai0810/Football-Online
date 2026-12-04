@@ -11,7 +11,10 @@ import java.util.List;
 public class TheSportsDbClient implements FootballDataClient {
 
     private final RestTemplate restTemplate;
-    private static final String API_URL = "https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?t={teamName}";
+    // The legacy free key "3" was permanently disabled by TheSportsDB (verified 2026-12-04);
+    // "123" is their public test key. Set THESPORTSDB_API_KEY for a premium key in production.
+    private static final String API_KEY = System.getenv().getOrDefault("THESPORTSDB_API_KEY", "123");
+    private static final String API_URL = "https://www.thesportsdb.com/api/v1/json/" + API_KEY + "/searchplayers.php?t={teamName}";
 
     public TheSportsDbClient() {
         this.restTemplate = new RestTemplate();

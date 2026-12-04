@@ -44,7 +44,7 @@ const LoginSuccess = () => {
       <div style={{
         position: 'fixed',
         inset: 0,
-        background: 'radial-gradient(ellipse 50% 70% at 50% 50%, rgba(240,195,45,0.06) 0%, transparent 60%)',
+        background: 'radial-gradient(ellipse 50% 70% at 50% 50%, rgba(242,193,78,0.06) 0%, transparent 60%)',
         pointerEvents: 'none',
       }} />
 
@@ -55,12 +55,12 @@ const LoginSuccess = () => {
         style={{ textAlign: 'center', maxWidth: 400 }}
       >
         <div className="glass-dark" style={{ borderRadius: 24, overflow: 'hidden' }}>
-          <div style={{ height: 4, background: 'linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-bright), var(--gold))' }} />
+          <div style={{ height: 4, background: 'var(--lime)' }} />
           <div style={{ padding: '48px 40px' }}>
             {status === 'loading' && (
               <>
                 <Loader size={52} className="animate-spin" style={{ color: 'var(--gold)', margin: '0 auto 20px' }} />
-                <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 28, letterSpacing: 2, marginBottom: 8 }}>
+                <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 28, letterSpacing: 2, marginBottom: 8 }}>
                   AUTHENTICATING...
                 </h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>
@@ -72,7 +72,7 @@ const LoginSuccess = () => {
             {status === 'success' && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <CheckCircle size={52} style={{ color: 'var(--gold)', margin: '0 auto 20px' }} />
-                <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 28, letterSpacing: 2, marginBottom: 8 }}>
+                <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 28, letterSpacing: 2, marginBottom: 8 }}>
                   WELCOME BACK!
                 </h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>
@@ -84,7 +84,7 @@ const LoginSuccess = () => {
             {status === 'error' && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <XCircle size={52} style={{ color: 'var(--danger)', margin: '0 auto 20px' }} />
-                <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 28, letterSpacing: 2, marginBottom: 8 }}>
+                <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 28, letterSpacing: 2, marginBottom: 8 }}>
                   AUTH FAILED
                 </h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>

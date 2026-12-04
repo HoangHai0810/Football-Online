@@ -15,6 +15,7 @@ import java.util.Random;
 public class PlayerSeeder {
 
     private final PlayerTemplateRepository repository;
+    private final PlayerImageCatalog playerImageCatalog;
     private final Random random = new Random();
 
     private static class RealPlayer {
@@ -311,6 +312,7 @@ public class PlayerSeeder {
                 .bodyType(BodyType.values()[random.nextInt(BodyType.values().length)])
                 .nationality(nat)
                 .club(club)
+                .imageUrl(playerImageCatalog.imageFor(name))
                 .season(season)
                 .ovr(ovr)
                 .pace(pace)

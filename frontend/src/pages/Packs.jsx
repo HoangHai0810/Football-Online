@@ -16,13 +16,13 @@ const PACKS = [
     guaranteed: '70+ OVR GUARANTEED',
     minOvr: 70,
     icon: PackageOpen,
-    colorFrom: 'rgba(200,200,200,0.15)',
-    colorTo: 'rgba(200,200,200,0.03)',
-    border: 'rgba(200,200,200,0.35)',
-    iconColor: '#c8c8c8',
-    iconBg: 'rgba(200,200,200,0.12)',
+    colorFrom: 'rgba(195,206,201,0.15)',
+    colorTo: 'rgba(195,206,201,0.03)',
+    border: 'rgba(195,206,201,0.35)',
+    iconColor: '#C3CEC9',
+    iconBg: 'rgba(195,206,201,0.12)',
     badgeClass: 'badge-silver',
-    shimmerColor: 'rgba(200,200,200,0.3)',
+    shimmerColor: 'rgba(195,206,201,0.3)',
   },
   {
     id: 'veteran',
@@ -34,13 +34,13 @@ const PACKS = [
     minLevel: 3,
     maxLevel: 6,
     icon: Shield,
-    colorFrom: 'rgba(230,126,34,0.15)',
-    colorTo: 'rgba(230,126,34,0.03)',
-    border: 'rgba(230,126,34,0.35)',
-    iconColor: '#e67e22',
-    iconBg: 'rgba(230,126,34,0.12)',
+    colorFrom: 'rgba(201,139,91,0.15)',
+    colorTo: 'rgba(201,139,91,0.03)',
+    border: 'rgba(201,139,91,0.35)',
+    iconColor: '#C98B5B',
+    iconBg: 'rgba(201,139,91,0.12)',
     badgeClass: 'badge-bronze',
-    shimmerColor: 'rgba(230,126,34,0.3)',
+    shimmerColor: 'rgba(201,139,91,0.3)',
   },
   {
     id: 'premium',
@@ -50,13 +50,13 @@ const PACKS = [
     guaranteed: '85+ OVR GUARANTEED',
     minOvr: 85,
     icon: Shield,
-    colorFrom: 'rgba(240,195,45,0.15)',
-    colorTo: 'rgba(240,195,45,0.03)',
-    border: 'rgba(240,195,45,0.35)',
-    iconColor: '#f0c32d',
-    iconBg: 'rgba(240,195,45,0.12)',
+    colorFrom: 'rgba(242,193,78,0.15)',
+    colorTo: 'rgba(242,193,78,0.03)',
+    border: 'rgba(242,193,78,0.35)',
+    iconColor: '#F2C14E',
+    iconBg: 'rgba(242,193,78,0.12)',
     badgeClass: 'badge-gold',
-    shimmerColor: 'rgba(240,195,45,0.3)',
+    shimmerColor: 'rgba(242,193,78,0.3)',
   },
   {
     id: 'live_master',
@@ -71,7 +71,7 @@ const PACKS = [
     colorFrom: 'rgba(46,204,113,0.15)',
     colorTo: 'rgba(46,204,113,0.03)',
     border: 'rgba(46,204,113,0.35)',
-    iconColor: '#2ecc71',
+    iconColor: '#C6F432',
     iconBg: 'rgba(46,204,113,0.12)',
     badgeClass: 'badge-live',
     shimmerColor: 'rgba(46,204,113,0.3)',
@@ -84,13 +84,13 @@ const PACKS = [
     guaranteed: '90+ OVR GUARANTEED',
     minOvr: 90,
     icon: Sparkles,
-    colorFrom: 'rgba(155,89,182,0.15)',
-    colorTo: 'rgba(155,89,182,0.03)',
-    border: 'rgba(155,89,182,0.35)',
-    iconColor: '#9b59b6',
-    iconBg: 'rgba(155,89,182,0.12)',
+    colorFrom: 'rgba(255,143,127,0.15)',
+    colorTo: 'rgba(255,143,127,0.03)',
+    border: 'rgba(255,143,127,0.35)',
+    iconColor: '#FF8F7F',
+    iconBg: 'rgba(255,143,127,0.12)',
     badgeClass: 'badge-purple',
-    shimmerColor: 'rgba(155,89,182,0.3)',
+    shimmerColor: 'rgba(255,143,127,0.3)',
   },
   {
     id: 'toty_upgrade',
@@ -102,13 +102,13 @@ const PACKS = [
     minLevel: 2,
     maxLevel: 5,
     icon: Star,
-    colorFrom: 'rgba(64,196,255,0.15)',
-    colorTo: 'rgba(64,196,255,0.03)',
-    border: 'rgba(64,196,255,0.35)',
-    iconColor: '#40c4ff',
-    iconBg: 'rgba(64,196,255,0.12)',
+    colorFrom: 'rgba(91,192,255,0.15)',
+    colorTo: 'rgba(91,192,255,0.03)',
+    border: 'rgba(91,192,255,0.35)',
+    iconColor: '#5BC0FF',
+    iconBg: 'rgba(91,192,255,0.12)',
     badgeClass: 'badge-blue',
-    shimmerColor: 'rgba(64,196,255,0.3)',
+    shimmerColor: 'rgba(91,192,255,0.3)',
   },
   {
     id: 'golden_ticket',
@@ -120,13 +120,13 @@ const PACKS = [
     minLevel: 8,
     maxLevel: 10,
     icon: Sparkles,
-    colorFrom: 'rgba(255,215,0,0.15)',
-    colorTo: 'rgba(255,215,0,0.03)',
-    border: 'rgba(255,215,0,0.35)',
-    iconColor: '#ffd700',
-    iconBg: 'rgba(255,215,0,0.12)',
+    colorFrom: 'rgba(201,150,43,0.15)',
+    colorTo: 'rgba(201,150,43,0.03)',
+    border: 'rgba(201,150,43,0.35)',
+    iconColor: '#F2C14E',
+    iconBg: 'rgba(201,150,43,0.12)',
     badgeClass: 'badge-ultimate',
-    shimmerColor: 'rgba(255,215,0,0.3)',
+    shimmerColor: 'rgba(201,150,43,0.3)',
   },
   {
     id: 'icon',
@@ -136,13 +136,13 @@ const PACKS = [
     guaranteed: 'GUARANTEED ICON',
     season: 'ICON',
     icon: Star,
-    colorFrom: 'rgba(255,100,200,0.15)',
-    colorTo: 'rgba(255,100,200,0.03)',
-    border: 'rgba(255,100,200,0.35)',
-    iconColor: '#ff64c8',
-    iconBg: 'rgba(255,100,200,0.12)',
+    colorFrom: 'rgba(185,155,255,0.15)',
+    colorTo: 'rgba(185,155,255,0.03)',
+    border: 'rgba(185,155,255,0.35)',
+    iconColor: '#B99BFF',
+    iconBg: 'rgba(185,155,255,0.12)',
     badgeClass: 'badge-red',
-    shimmerColor: 'rgba(255,100,200,0.3)',
+    shimmerColor: 'rgba(185,155,255,0.3)',
   },
 ];
 
@@ -213,7 +213,7 @@ const PackCard = ({ pack, onOpen }) => {
         </motion.div>
 
         <div>
-          <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 26, letterSpacing: 2, marginBottom: 8 }}>
+          <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 26, letterSpacing: 2, marginBottom: 8 }}>
             {pack.name}
           </div>
           <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 16 }}>
@@ -236,34 +236,21 @@ const PackCard = ({ pack, onOpen }) => {
           </div>
         </div>
 
-        <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 28, color: pack.iconColor, display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
+        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 28, color: pack.iconColor, display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
           {pack.price.toLocaleString()} <Coins size={24} />
         </div>
 
         <div style={{ display: 'flex', gap: 10, width: '100%' }}>
           <button
             className="btn btn-gold"
-            style={{
-              flex: 1,
-              background: `linear-gradient(135deg, ${pack.iconColor}, ${pack.iconColor}cc)`,
-              color: pack.id === 'premium' ? '#0a0f1e' : 'white',
-              boxShadow: `0 4px 20px ${pack.shimmerColor}`,
-              fontSize: 12, padding: '10px'
-            }}
+            style={{ flex: 1, fontSize: 13, padding: '10px', minHeight: 44 }}
             onClick={(e) => { e.stopPropagation(); onOpen(pack.id, 1); }}
           >
             OPEN x1
           </button>
           <button
-            className="btn btn-gold"
-            style={{
-              flex: 1,
-              background: 'rgba(255,255,255,0.1)',
-              border: `1px solid ${pack.iconColor}`,
-              color: 'white',
-              boxShadow: `0 4px 20px ${pack.shimmerColor}`,
-              fontSize: 12, padding: '10px'
-            }}
+            className="btn btn-ghost"
+            style={{ flex: 1, fontSize: 13, padding: '10px', minHeight: 44 }}
             onClick={(e) => { e.stopPropagation(); onOpen(pack.id, 10); }}
           >
             BUY x10
@@ -466,8 +453,8 @@ const Packs = () => {
   return (
     <div className="page">
       <Helmet>
-        <title>Open Packs — FC Challenge</title>
-        <meta name="description" content="Try your luck and open legendary player packs. Find ICON stars, TOTY legends, and future talents to upgrade your squad in FC Challenge." />
+        <title>Open Packs — Football Online</title>
+        <meta name="description" content="Try your luck and open legendary player packs. Find ICON stars, TOTY legends, and future talents to upgrade your squad in Football Online." />
       </Helmet>
       {/* Header index */}
       <div style={{ textAlign: 'center', marginBottom: 48 }}>
@@ -612,7 +599,7 @@ const Packs = () => {
               </motion.div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 42, letterSpacing: 4, color: 'var(--gold)' }}>
+              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 42, letterSpacing: 4, color: 'var(--gold)' }}>
                 INITIATING TRANSFER...
               </h2>
             </div>
@@ -701,13 +688,13 @@ const Packs = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 style={{
                   padding: '16px 48px',
-                  background: 'linear-gradient(135deg, var(--gold), #ffcc33)',
+                  background: 'linear-gradient(135deg, var(--gold), #F2C14E)',
                   borderRadius: 12,
-                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontFamily: "'Barlow Condensed', sans-serif",
                   fontSize: 24,
                   letterSpacing: 6,
-                  color: '#0a0f1e',
-                  boxShadow: '0 10px 40px rgba(240,195,45,0.5)',
+                  color: '#07120D',
+                  boxShadow: '0 10px 40px rgba(242,193,78,0.5)',
                   textAlign: 'center',
                 }}
               >
@@ -771,7 +758,7 @@ const Packs = () => {
             style={{ width: '100%', maxWidth: 1200, margin: '0 auto' }}
           >
             <div style={{ textAlign: 'center', marginBottom: 40 }}>
-              <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 48, letterSpacing: 4, color: 'var(--gold)' }}>
+              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 48, letterSpacing: 4, color: 'var(--gold)' }}>
                 BATCH RESULTS ({multiRevealedCards.length} PACKS)
               </h2>
             </div>

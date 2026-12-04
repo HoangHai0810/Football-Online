@@ -35,19 +35,19 @@ const StandingsTable = ({ standings, userTeamName }) => {
                                         </span>
                                     </div>
                                 </td>
-                                <td style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 18 }}>{team.played}</td>
-                                <td style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 18 }}>{team.won}</td>
-                                <td style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 18 }}>{team.drawn}</td>
-                                <td style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 18 }}>{team.lost}</td>
+                                <td style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 18 }}>{team.played}</td>
+                                <td style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 18 }}>{team.won}</td>
+                                <td style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 18 }}>{team.drawn}</td>
+                                <td style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 18 }}>{team.lost}</td>
                                 <td style={{ 
-                                    fontFamily: "'Bebas Neue', sans-serif", 
+                                    fontFamily: "'Barlow Condensed', sans-serif", 
                                     fontSize: 18,
                                     color: gd > 0 ? 'var(--success)' : gd < 0 ? 'var(--danger)' : 'white'
                                 }}>
                                     {gd > 0 ? `+${gd}` : gd}
                                 </td>
                                 <td style={{ 
-                                    fontFamily: "'Bebas Neue', sans-serif", 
+                                    fontFamily: "'Barlow Condensed', sans-serif", 
                                     fontSize: 22, 
                                     color: 'var(--gold)',
                                     textShadow: isUser ? '0 0 10px rgba(255, 215, 0, 0.3)' : 'none'

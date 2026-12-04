@@ -6,6 +6,7 @@ import com.example.football.entity.PlayerTemplate;
 import com.example.football.entity.Position;
 import com.example.football.entity.Season;
 import com.example.football.repository.PlayerTemplateRepository;
+import com.example.football.service.PlayerImageCatalog;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,7 @@ public class PlayerCrawlerService {
 
     private final FootballDataClient footballDataClient;
     private final PlayerTemplateRepository playerTemplateRepository;
+    private final PlayerImageCatalog playerImageCatalog;
     private final Random random = new Random();
 
     @Transactional
@@ -53,6 +55,9 @@ public class PlayerCrawlerService {
                 .name(dto.strPlayer)
                 .nationality(dto.strNationality)
                 .club(dto.strTeam)
+                .imageUrl(dto.strCutout != null && !dto.strCutout.isBlank() ? dto.strCutout
+                        : dto.strThumb != null && !dto.strThumb.isBlank() ? dto.strThumb
+                        : playerImageCatalog.imageFor(dto.strPlayer))
                 .position(position)
                 .age(age)
                 .height(parseHeight(dto.strHeight))

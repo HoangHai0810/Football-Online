@@ -126,7 +126,7 @@ const InteractiveMatch = ({ fixture, userClubName, userOvr, opponentOvr, opponen
       if (timelineRef.current.aiGoals.includes(minute)) {
         if (fixture.homeIsUser) setAwayScore(s => s + 1);
         else setHomeScore(s => s + 1);
-        showFloating("⚽ OPPONENT SCORED!", "#ff4757");
+        showFloating("⚽ OPPONENT SCORED!", "#FF6B5A");
         addLog(`GOAL! ${opponentName} have found the back of the net.`, 'ai-goal', minute);
         timelineRef.current.aiGoals = timelineRef.current.aiGoals.filter(m => m !== minute);
       }
@@ -280,7 +280,7 @@ const InteractiveMatch = ({ fixture, userClubName, userOvr, opponentOvr, opponen
         {floatingMessage && (
           <motion.div initial={{ opacity: 0, x: 100 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -100 }}
             style={{ position: 'absolute', top: '40%', right: 20, background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(10px)', padding: '15px 30px', borderRadius: '0 10px 10px 0', borderLeft: `4px solid ${floatingMessage.color}`, zIndex: 50 }}>
-            <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 24, color: 'white' }}>{floatingMessage.text}</div>
+            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 24, color: 'white' }}>{floatingMessage.text}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -288,7 +288,7 @@ const InteractiveMatch = ({ fixture, userClubName, userOvr, opponentOvr, opponen
       <div style={{ flexShrink: 0, paddingBottom: 16, width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
         {!isPlaying && minute === 0 && !matchEnded && (
           <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} style={{ textAlign: 'center' }}>
-            <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 36, color: 'white', marginBottom: 16 }}>KICK OFF INBOUND</div>
+            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 36, color: 'white', marginBottom: 16 }}>KICK OFF INBOUND</div>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
                 <button className="btn btn-gold" onClick={() => setIsPlaying(true)} style={{ height: 42, padding: '0 24px', fontSize: 14 }}>START MATCH</button>
                 <button className="btn btn-glass" onClick={onCancel} style={{ height: 42, fontSize: 14 }}>CANCEL</button>
@@ -300,10 +300,10 @@ const InteractiveMatch = ({ fixture, userClubName, userOvr, opponentOvr, opponen
           <motion.div className="tactical-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <motion.div initial={{ y: -20 }} animate={{ y: 0 }} style={{ textAlign: 'center', marginBottom: 40, padding: '0 20px' }}>
                 <div style={{ background: 'var(--danger)', color: 'white', padding: '6px 18px', borderRadius: 100, fontSize: 11, fontWeight: 900, display: 'inline-block', marginBottom: 16, letterSpacing: 2 }}>CRITICAL MOMENT</div>
-                <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 72, color: 'white', lineHeight: 0.9, marginBottom: 16 }}>{activeMoment.title}</h2>
+                <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 72, color: 'white', lineHeight: 0.9, marginBottom: 16 }}>{activeMoment.title}</h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: 18, maxWidth: 640, margin: '0 auto 24px', lineHeight: 1.6 }}>{activeMoment.desc}</p>
                 {activeMoment.actor && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center', color: 'var(--gold)', background: 'rgba(240,195,45,0.1)', padding: '8px 20px', borderRadius: 50, width: 'fit-content', margin: '0 auto' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center', color: 'var(--gold)', background: 'rgba(242,193,78,0.1)', padding: '8px 20px', borderRadius: 50, width: 'fit-content', margin: '0 auto' }}>
                         <Users size={18} />
                         <span style={{ fontWeight: 800, fontSize: 15, letterSpacing: 1 }}>{activeMoment.actor.template.name.toUpperCase()} ON THE BALL</span>
                     </div>
@@ -334,7 +334,7 @@ const InteractiveMatch = ({ fixture, userClubName, userOvr, opponentOvr, opponen
 
         {matchEnded && (
           <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} style={{ textAlign: 'center', marginTop: 24 }}>
-            <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 32, color: 'white', textShadow: '0 0 15px rgba(0,0,0,0.4)', marginBottom: 8, letterSpacing: 4 }}>FULL TIME</div>
+            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 32, color: 'white', textShadow: '0 0 15px rgba(0,0,0,0.4)', marginBottom: 8, letterSpacing: 4 }}>FULL TIME</div>
             <div className="match-status-label" style={{ color: 'var(--gold)', borderColor: 'var(--gold)' }}>FINALIZING RESULTS...</div>
             <motion.div 
                animate={{ opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 1.2 }}

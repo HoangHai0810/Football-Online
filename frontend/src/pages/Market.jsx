@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Search, Filter, ShoppingCart, X, Coins } from 'lucide-react';
-import PlayerCard from '../components/PlayerCard';
+import PlayerCard, { PlayerThumb, natCode } from '../components/PlayerCard';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
@@ -114,7 +114,7 @@ const Market = () => {
   }, [loading, loadingMore, hasMore, page, fetchPlayers]);
 
   const seasons = ['ALL', 'LIVE', 'ICON', 'TOTY', 'TOTS', 'HERO', 'WORLD_CUP', 'CHAMPIONS_LEAGUE', 'BASE'];
-  const positions = ['ALL', 'GK', 'LB', 'CB', 'RB', 'LWB', 'RWB', 'CDM', 'CM', 'CAM', 'LM', 'RM', 'LW', 'RW', 'ST', 'CF'];
+  const positions = ['ALL', 'GK', 'CB', 'LB', 'RB', 'LWB', 'RWB', 'CDM', 'CM', 'CAM', 'LM', 'RM', 'LW', 'RW', 'ST', 'CF', 'LF', 'RF'];
 
   const buyPlayer = async (player) => {
     if (!user) {
@@ -139,8 +139,8 @@ const Market = () => {
   return (
     <div className="page">
       <Helmet>
-        <title>Transfer Market — FC Challenge</title>
-        <meta name="description" content="Browse the global transfer market to recruit world-class talents, ICON legends, and rising stars for your club. Build your legacy in FC Challenge." />
+        <title>Transfer Market — Football Online</title>
+        <meta name="description" content="Browse the global transfer market to recruit world-class talents, ICON legends, and rising stars for your club. Build your legacy in Football Online." />
       </Helmet>
       {/* Header index */}
       <div className="page-header">
@@ -172,29 +172,23 @@ const Market = () => {
           />
         </div>
 
-        {/* Season filter */}
-        <select
-          className="form-input"
-          style={{ width: 140, padding: '10px 14px' }}
-          value={filterSeason}
-          onChange={e => setFilterSeason(e.target.value)}
-        >
+        {/* Season + position filters (Matchday chips) */}
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', width: '100%' }}>
+          <span className="sort-label" style={{ width: 64 }}>Season</span>
           {seasons.map(s => (
-            <option key={s} value={s} style={{ background: '#0a1020' }}>{s}</option>
+            <button key={s} type="button" className={`chip${filterSeason === s ? ' on' : ''}`} onClick={() => setFilterSeason(s)}>
+              {s === 'ALL' ? 'All' : s.replace('_', ' ')}
+            </button>
           ))}
-        </select>
-
-        {/* Position filter */}
-        <select
-          className="form-input"
-          style={{ width: 120, padding: '10px 14px' }}
-          value={filterPos}
-          onChange={e => setFilterPos(e.target.value)}
-        >
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', width: '100%' }}>
+          <span className="sort-label" style={{ width: 64 }}>Position</span>
           {positions.map(p => (
-            <option key={p} value={p} style={{ background: '#0a1020' }}>{p}</option>
+            <button key={p} type="button" className={`chip${filterPos === p ? ' on' : ''}`} onClick={() => setFilterPos(p)}>
+              {p === 'ALL' ? 'All' : p}
+            </button>
           ))}
-        </select>
+        </div>
 
         {/* OVR Range */}
         <div className="market-ovr-range" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -225,10 +219,10 @@ const Market = () => {
           value={sortBy}
           onChange={e => setSortBy(e.target.value)}
         >
-          <option value="OVR_DESC" style={{ background: '#0a1020' }}>Highest OVR</option>
-          <option value="OVR_ASC" style={{ background: '#0a1020' }}>Lowest OVR</option>
-          <option value="PRICE_DESC" style={{ background: '#0a1020' }}>Highest Price</option>
-          <option value="PRICE_ASC" style={{ background: '#0a1020' }}>Lowest Price</option>
+          <option value="OVR_DESC" style={{ background: '#0D1C15' }}>Highest OVR</option>
+          <option value="OVR_ASC" style={{ background: '#0D1C15' }}>Lowest OVR</option>
+          <option value="PRICE_DESC" style={{ background: '#0D1C15' }}>Highest Price</option>
+          <option value="PRICE_ASC" style={{ background: '#0D1C15' }}>Lowest Price</option>
         </select>
 
         {/* View Toggle */}
@@ -299,7 +293,7 @@ const Market = () => {
                 </div>
                 <button
                   className="btn btn-gold btn-sm"
-                  style={{ fontWeight: 800, fontSize: 13, padding: '10px 0', textTransform: 'uppercase', boxShadow: '0 4px 15px rgba(240,195,45,0.2)' }}
+                  style={{ fontWeight: 800, fontSize: 13, padding: '10px 0', textTransform: 'uppercase', boxShadow: '0 4px 15px rgba(242,193,78,0.2)' }}
                   onClick={() => buyPlayer(player)}
                   disabled={buying}
                 >
@@ -354,8 +348,14 @@ const Market = () => {
                   alignItems: 'center',
                 }}
               >
-                <div style={{ fontWeight: 700, fontSize: 14 }}>{player.name}</div>
-                <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 22, color: 'var(--gold)' }}>{player.ovr}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                  <PlayerThumb player={player} />
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{player.name}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 1 }}>{natCode(player.nationality) || player.nationality} · {player.club}</div>
+                  </div>
+                </div>
+                <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, color: 'var(--gold)' }}>{player.ovr}</div>
                 <div><span className={`badge ${SEASON_CLASS[player.season] || 'badge-blue'}`}>{player.season}</span></div>
                 <div style={{ color: 'var(--text-secondary)', fontSize: 13 }}>{player.position}</div>
                 <div style={{ fontSize: 13 }}>{player.pace}</div>
@@ -429,7 +429,7 @@ const Market = () => {
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 20 }}>
                 <div>
                   <div style={{ fontSize: 11, letterSpacing: 2, color: 'var(--text-muted)', marginBottom: 4 }}>PLAYER PROFILE</div>
-                  <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 38, letterSpacing: 1 }}>
+                  <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 38, letterSpacing: 1 }}>
                     {selectedPlayer.name}
                   </h2>
                   <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
@@ -463,11 +463,11 @@ const Market = () => {
                   </div>
                 )}
 
-                <div style={{ marginTop: 'auto', display: 'flex', gap: 12 }}>
+                <div style={{ marginTop: 'auto', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                   <button className="btn btn-glass" style={{ flex: 1 }} onClick={() => setSelectedPlayer(null)}>CANCEL</button>
-                  <button 
-                    className="btn btn-gold" 
-                    style={{ flex: 1 }}
+                  <button
+                    className="btn btn-gold"
+                    style={{ flex: 1, minWidth: 180, whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.2 }}
                     onClick={() => buyPlayer(selectedPlayer)}
                     disabled={buying}
                   >

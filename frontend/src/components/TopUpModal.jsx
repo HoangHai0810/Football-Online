@@ -63,7 +63,7 @@ export default function TopUpModal({ isOpen, onClose }) {
         {isProcessing ? (
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
             <Loader2 size={56} className="spinner" style={{ margin: '0 auto 24px', color: 'var(--gold)' }} />
-            <h3 style={{ fontFamily: 'Bebas Neue', fontSize: '28px', letterSpacing: '2px' }}>ROUTING TO SECURE GATEWAY...</h3>
+            <h3 style={{ fontFamily: 'Barlow Condensed', fontSize: '28px', letterSpacing: '2px' }}>ROUTING TO SECURE GATEWAY...</h3>
             <p style={{ color: '#666', fontSize: '14px' }}>Securing your connection to PayOS VietQR...</p>
           </div>
         ) : (
@@ -83,7 +83,7 @@ export default function TopUpModal({ isOpen, onClose }) {
                     <div style={{ fontSize: '10px', color: 'var(--gold)', fontWeight: '900', letterSpacing: '1px', marginBottom: '6px', textAlign: 'center' }}>
                       + COMBO REWARD
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', background: 'rgba(240,195,45,0.08)', borderRadius: '12px', border: '1px solid rgba(240,195,45,0.2)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', background: 'rgba(242,193,78,0.08)', borderRadius: '12px', border: '1px solid rgba(242,193,78,0.2)' }}>
                       <Package size={16} style={{ color: 'var(--gold)' }} />
                       <span style={{ fontSize: '12px', fontWeight: '800', color: '#fff', whiteSpace: 'nowrap' }}>
                          {pkg.packQty}x {pkg.packReward}

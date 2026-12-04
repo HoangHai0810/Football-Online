@@ -166,7 +166,7 @@ const Tournaments = () => {
                         background: 'rgba(255, 79, 79, 0.1)', 
                         border: '1px solid rgba(255, 79, 79, 0.3)', 
                         borderRadius: 12,
-                        color: '#ff4f4f',
+                        color: '#FF6B5A',
                         fontSize: 14,
                         fontWeight: 700,
                         display: 'flex',
@@ -208,7 +208,7 @@ const Tournaments = () => {
                                 <>
                                     <li>Win: 3 Points, Draw: 1 Point, Loss: 0 Points</li>
                                     <li>Ranking priority: Points {'>'} GD {'>'} Goals For</li>
-                                    {tournament.tier === 1 && <li>Top 4 qualify for <span style={{ color: '#f0c32d' }}>Champions Cup</span></li>}
+                                    {tournament.tier === 1 && <li>Top 4 qualify for <span style={{ color: '#F2C14E' }}>Champions Cup</span></li>}
                                     {tournament.tier > 1 && <li>Top 3 promoted to Higher Division</li>}
                                     {tournament.tier < 3 && <li>Bottom 3 relegated to Lower Division</li>}
                                 </>

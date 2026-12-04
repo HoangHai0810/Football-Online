@@ -110,7 +110,7 @@ const Trophies = () => {
                                     <Award size={14} /> {getRankLabel(trophy.rank)}
                                 </div>
 
-                                <h3 style={{ fontSize: 20, fontFamily: "'Bebas Neue', sans-serif", letterSpacing: 1, marginBottom: 4 }}>
+                                <h3 style={{ fontSize: 20, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: 1, marginBottom: 4 }}>
                                     {trophy.tournamentName}
                                 </h3>
                                 <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>

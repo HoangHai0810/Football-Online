@@ -112,7 +112,7 @@ const MatchSimulationModal = ({ fixture, userOvr, onClose, onSimulateMatch }) =>
                             <button onClick={onClose} style={{ position: 'absolute', top: 20, right: 20, background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}>
                                 <X size={28} />
                             </button>
-                            <h2 style={{ textAlign: 'center', fontSize: 32, fontFamily: "'Bebas Neue', sans-serif", letterSpacing: 2, marginBottom: 40 }}>
+                            <h2 style={{ textAlign: 'center', fontSize: 32, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: 2, marginBottom: 40 }}>
                                 MATCH <span style={{ color: 'var(--gold)' }}>PREVIEW</span>
                             </h2>
                             
@@ -129,7 +129,7 @@ const MatchSimulationModal = ({ fixture, userOvr, onClose, onSimulateMatch }) =>
                                 </div>
                                 
                                 {/* VS */}
-                                <div style={{ fontSize: 40, fontFamily: "'Bebas Neue', sans-serif", color: 'rgba(255,255,255,0.2)', padding: '0 30px' }}>
+                                <div style={{ fontSize: 40, fontFamily: "'Barlow Condensed', sans-serif", color: 'rgba(255,255,255,0.2)', padding: '0 30px' }}>
                                     VS
                                 </div>
                                 
@@ -187,7 +187,7 @@ const MatchSimulationModal = ({ fixture, userOvr, onClose, onSimulateMatch }) =>
 
                     {phase === 'POST_MATCH' && stats && finalFixture && (
                         <div className="post-match">
-                            <h2 style={{ textAlign: 'center', fontSize: 32, fontFamily: "'Bebas Neue', sans-serif", letterSpacing: 2, marginBottom: 30 }}>
+                            <h2 style={{ textAlign: 'center', fontSize: 32, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: 2, marginBottom: 30 }}>
                                 FULL TIME <span style={{ color: 'var(--gold)' }}>RESULT</span>
                             </h2>
                             
@@ -195,7 +195,7 @@ const MatchSimulationModal = ({ fixture, userOvr, onClose, onSimulateMatch }) =>
                                 <div style={{ flex: 1, textAlign: 'right', fontSize: 24, fontWeight: 700 }}>
                                     {finalFixture.homeIsUser ? user.clubName : finalFixture.homeAiClub?.name}
                                 </div>
-                                <div style={{ width: 140, textAlign: 'center', fontSize: 48, fontFamily: "'Bebas Neue', sans-serif", color: 'var(--gold)', letterSpacing: 4 }}>
+                                <div style={{ width: 140, textAlign: 'center', fontSize: 48, fontFamily: "'Barlow Condensed', sans-serif", color: 'var(--gold)', letterSpacing: 4 }}>
                                     {finalFixture.homeScore ?? '-'} - {finalFixture.awayScore ?? '-'}
                                 </div>
                                 <div style={{ flex: 1, textAlign: 'left', fontSize: 24, fontWeight: 700 }}>
