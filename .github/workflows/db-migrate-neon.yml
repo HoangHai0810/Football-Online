@@ -1,0 +1,52 @@
+name: DB Migrate to Neon
+
+# One-time migration of the Football Online production database from the
+# current source (FOOTBALL_DB_URL secret, Render free Postgres) to Neon
+# (NEON_DB_URL secret, direct connection string with sslmode=require).
+# Run manually only. After this succeeds, point the Render backend env
+# vars at Neon and redeploy; keep the old database until the live check
+# passes.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secrets are present
+        env:
+          FOOTBALL_DB_URL: ${{ secrets.FOOTBALL_DB_URL }}
+          NEON_DB_URL: ${{ secrets.NEON_DB_URL }}
+        run: |
+          test -n "$FOOTBALL_DB_URL" || { echo "FOOTBALL_DB_URL secret is missing"; exit 1; }
+          test -n "$NEON_DB_URL" || { echo "NEON_DB_URL secret is missing; set it from the Neon project connection string first"; exit 1; }
+          echo "Both connection secrets are present."
+
+      - name: Dump source database
+        env:
+          FOOTBALL_DB_URL: ${{ secrets.FOOTBALL_DB_URL }}
+        run: |
+          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:17 \
+            pg_dump "$FOOTBALL_DB_URL" --format=custom --no-owner --no-privileges \
+            > football-db.dump
+          ls -lh football-db.dump
+          ENTRIES=$(docker run --rm -i postgres:17 pg_restore --list < football-db.dump | grep -c "TABLE DATA" || true)
+          echo "TABLE DATA entries: $ENTRIES"
+          test "$ENTRIES" -gt 0
+
+      - name: Restore into Neon
+        env:
+          NEON_DB_URL: ${{ secrets.NEON_DB_URL }}
+        run: |
+          docker run --rm -i -e PGCONNECT_TIMEOUT=30 postgres:17 \
+            pg_restore --dbname="$NEON_DB_URL" --clean --if-exists --no-owner --no-privileges \
+            < football-db.dump
+
+      - name: Verify Neon row counts
+        env:
+          NEON_DB_URL: ${{ secrets.NEON_DB_URL }}
+        run: |
+          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:17 \
+            psql "$NEON_DB_URL" -v ON_ERROR_STOP=1 -Atc \
+            "SELECT 'player_template=' || count(*) FROM player_template; SELECT 'users=' || count(*) FROM users;"
