@@ -1,0 +1,40 @@
+name: DB Backup
+
+# Weekly logical backup of the Football Online production database.
+# The dump runs in GitHub's network (which can reach the Render external
+# Postgres host) and is stored as a workflow artifact for 90 days.
+# FOOTBALL_DB_URL is a repository secret holding the external connection
+# string of the current production database.
+
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump database
+        env:
+          FOOTBALL_DB_URL: ${{ secrets.FOOTBALL_DB_URL }}
+        run: |
+          STAMP=$(date -u +%Y%m%d-%H%M%S)
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:17 \
+            pg_dump "$FOOTBALL_DB_URL" --format=custom --no-owner --no-privileges \
+            > "football-db-$STAMP.dump"
+          ls -lh "football-db-$STAMP.dump"
+
+      - name: Verify dump is readable
+        run: |
+          ENTRIES=$(docker run --rm -i postgres:17 pg_restore --list < "football-db-$STAMP.dump" | grep -c "TABLE DATA" || true)
+          echo "TABLE DATA entries: $ENTRIES"
+          test "$ENTRIES" -gt 0
+
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-db-backup-${{ env.STAMP }}
+          path: football-db-${{ env.STAMP }}.dump
+          retention-days: 90
