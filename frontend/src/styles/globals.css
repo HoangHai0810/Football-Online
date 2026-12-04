@@ -725,7 +725,7 @@ select.form-input, select.field { appearance: none; }
   .squad-header { flex-direction: column; align-items: flex-start !important; gap: 16px; margin-bottom: 20px !important; position: relative; z-index: 50; }
   .squad-content { flex-direction: column; gap: 24px !important; }
   .pitch-wrapper { width: 100%; overflow-x: auto; padding-bottom: 12px; }
-  .pitch-container { min-width: 320px; min-height: 560px !important; }
+  .pitch-container { min-width: 320px; height: calc(100dvh - 372px); min-height: 446px !important; }
   .pitch-container .pc, .pitch-container .pc-empty { --w: 62px !important; }
   .squad-header .btn { flex: 1 1 140px; }
   .quests-grid { grid-template-columns: 1fr !important; }
