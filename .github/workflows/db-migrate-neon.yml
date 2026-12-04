@@ -27,11 +27,11 @@ jobs:
         env:
           FOOTBALL_DB_URL: ${{ secrets.FOOTBALL_DB_URL }}
         run: |
-          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:17 \
+          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:18 \
             pg_dump "$FOOTBALL_DB_URL" --format=custom --no-owner --no-privileges \
             > football-db.dump
           ls -lh football-db.dump
-          ENTRIES=$(docker run --rm -i postgres:17 pg_restore --list < football-db.dump | grep -c "TABLE DATA" || true)
+          ENTRIES=$(docker run --rm -i postgres:18 pg_restore --list < football-db.dump | grep -c "TABLE DATA" || true)
           echo "TABLE DATA entries: $ENTRIES"
           test "$ENTRIES" -gt 0
 
@@ -39,7 +39,7 @@ jobs:
         env:
           NEON_DB_URL: ${{ secrets.NEON_DB_URL }}
         run: |
-          docker run --rm -i -e PGCONNECT_TIMEOUT=30 postgres:17 \
+          docker run --rm -i -e PGCONNECT_TIMEOUT=30 postgres:18 \
             pg_restore --dbname="$NEON_DB_URL" --clean --if-exists --no-owner --no-privileges \
             < football-db.dump
 
@@ -47,6 +47,6 @@ jobs:
         env:
           NEON_DB_URL: ${{ secrets.NEON_DB_URL }}
         run: |
-          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:17 \
+          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:18 \
             psql "$NEON_DB_URL" -v ON_ERROR_STOP=1 -Atc \
             "SELECT 'player_template=' || count(*) FROM player_template; SELECT 'users=' || count(*) FROM users;"

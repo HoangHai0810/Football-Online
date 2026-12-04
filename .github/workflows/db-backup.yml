@@ -21,14 +21,14 @@ jobs:
         run: |
           STAMP=$(date -u +%Y%m%d-%H%M%S)
           echo "STAMP=$STAMP" >> "$GITHUB_ENV"
-          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:17 \
+          docker run --rm -e PGCONNECT_TIMEOUT=30 postgres:18 \
             pg_dump "$FOOTBALL_DB_URL" --format=custom --no-owner --no-privileges \
             > "football-db-$STAMP.dump"
           ls -lh "football-db-$STAMP.dump"
 
       - name: Verify dump is readable
         run: |
-          ENTRIES=$(docker run --rm -i postgres:17 pg_restore --list < "football-db-$STAMP.dump" | grep -c "TABLE DATA" || true)
+          ENTRIES=$(docker run --rm -i postgres:18 pg_restore --list < "football-db-$STAMP.dump" | grep -c "TABLE DATA" || true)
           echo "TABLE DATA entries: $ENTRIES"
           test "$ENTRIES" -gt 0
 
