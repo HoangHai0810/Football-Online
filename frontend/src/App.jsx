@@ -57,7 +57,7 @@ const Navbar = () => {
 
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
-  const coins = user?.coins || 0;
+  const coins = user?.coins;
   const initials = (user?.username || user?.email || 'FO').slice(0, 2).toUpperCase();
 
   const navItems = [
@@ -104,7 +104,7 @@ const Navbar = () => {
                 aria-label="Top up coins"
               >
                 <i className="coin-ic" />
-                <span>{coins.toLocaleString()}</span>
+                <span>{coins != null ? coins.toLocaleString() : '—'}</span>
                 <span className="coins-plus"><Plus size={16} /></span>
               </button>
               <div className="navbar-avatar" aria-hidden="true">{initials}</div>

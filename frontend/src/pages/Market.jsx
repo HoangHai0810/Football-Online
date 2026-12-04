@@ -467,7 +467,7 @@ const Market = () => {
                   <button className="btn btn-glass" style={{ flex: 1 }} onClick={() => setSelectedPlayer(null)}>CANCEL</button>
                   <button
                     className="btn btn-gold"
-                    style={{ flex: 1, minWidth: 180, whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.2 }}
+                    style={{ flex: 1, minWidth: 180, whiteSpace: 'nowrap', textAlign: 'center', fontSize: 14, padding: '12px 10px' }}
                     onClick={() => buyPlayer(selectedPlayer)}
                     disabled={buying}
                   >

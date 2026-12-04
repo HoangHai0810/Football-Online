@@ -202,9 +202,9 @@ const Dashboard = () => {
   }
 
   const stats = [
-    { label: 'Current Balance', value: statsData?.coins?.toLocaleString() || (user?.coins?.toLocaleString() || '0'), change: 'Live Update', colorClass: 'gold-card', icon: TrendingUp },
-    { label: 'Squad OVR', value: statsData?.teamOvr || '0', change: 'Top 11 Players', colorClass: 'blue-card', icon: Star },
-    { label: 'Cards Owned', value: statsData?.totalCards || '0', change: 'Collection', colorClass: 'green-card', icon: Zap },
+    { label: 'Current Balance', value: statsData?.coins?.toLocaleString() || (user?.coins?.toLocaleString() || (loading ? '—' : '0')), change: 'Live Update', colorClass: 'gold-card', icon: TrendingUp },
+    { label: 'Squad OVR', value: statsData?.teamOvr || (loading ? '—' : '0'), change: 'Top 11 Players', colorClass: 'blue-card', icon: Star },
+    { label: 'Cards Owned', value: statsData?.totalCards || (loading ? '—' : '0'), change: 'Collection', colorClass: 'green-card', icon: Zap },
     { label: 'Season Rank', value: statsData?.rank || '#--', colorClass: 'purple-card', icon: Award },
   ];
 
@@ -359,7 +359,7 @@ const Dashboard = () => {
                             animate={{ scale: 1, color: 'var(--gold)' }} 
                             transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                         >
-                            {statsData?.coins?.toLocaleString() || '0'}
+                            {statsData?.coins?.toLocaleString() || (loading ? '—' : '0')}
                         </motion.span> <Coins size={20} style={{ opacity: 0.7, verticalAlign: 'text-bottom' }} />
                     </div>
                 </div>

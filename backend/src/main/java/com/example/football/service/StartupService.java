@@ -38,12 +38,30 @@ public class StartupService {
         }
 
         List<PlayerTemplate> templates = playerTemplateRepository.findAll();
-        List<PlayerTemplate> starters = templates.stream()
+        List<PlayerTemplate> pool = templates.stream()
                 .filter(p -> p.getOvr() >= 60 && p.getOvr() <= 80)
                 .collect(Collectors.toList());
-        
-        Collections.shuffle(starters);
-        List<PlayerTemplate> selectedStarters = starters.stream().limit(11).collect(Collectors.toList());
+        Collections.shuffle(pool);
+
+        // Pick one starter per 4-3-3 slot in slot order (the same order
+        // the frontend pitch uses), preferring an exact position match,
+        // then the same position group, so a new club does not start
+        // with every player out of position.
+        List<PlayerTemplate> selectedStarters = new ArrayList<>();
+        Set<Long> usedIds = new HashSet<>();
+        for (String slotPos : STARTER_SLOTS_433) {
+            PlayerTemplate pick = pickForSlot(pool, slotPos, usedIds);
+            if (pick != null) {
+                selectedStarters.add(pick);
+                usedIds.add(pick.getId());
+            }
+        }
+        if (selectedStarters.size() < 11) {
+            for (PlayerTemplate p : pool) {
+                if (selectedStarters.size() >= 11) break;
+                if (usedIds.add(p.getId())) selectedStarters.add(p);
+            }
+        }
 
         List<PlayerCard> cards = new ArrayList<>();
         for (PlayerTemplate template : selectedStarters) {
@@ -55,6 +73,38 @@ public class StartupService {
         }
 
         initializeFormationIfMissing(user, cards);
+    }
+
+    // 4-3-3 slot positions in pitch order; index i of the starter
+    // list lands in lineup slot i.
+    private static final List<String> STARTER_SLOTS_433 = List.of(
+            "GK", "LB", "CB", "CB", "RB", "CM", "CDM", "CM", "LW", "ST", "RW");
+
+    private static final Map<String, Set<String>> POSITION_GROUPS = Map.of(
+            "GK", Set.of("GK"),
+            "DEF", Set.of("LB", "CB", "RB", "LWB", "RWB"),
+            "MID", Set.of("CDM", "CM", "CAM", "LM", "RM"),
+            "FWD", Set.of("LW", "RW", "ST", "CF", "LF", "RF"));
+
+    private static String groupOf(String pos) {
+        if (pos == null) return "";
+        for (Map.Entry<String, Set<String>> e : POSITION_GROUPS.entrySet()) {
+            if (e.getValue().contains(pos)) return e.getKey();
+        }
+        return "";
+    }
+
+    private static PlayerTemplate pickForSlot(List<PlayerTemplate> pool, String slotPos, Set<Long> usedIds) {
+        PlayerTemplate groupFallback = null;
+        for (PlayerTemplate p : pool) {
+            if (usedIds.contains(p.getId())) continue;
+            String pos = p.getPosition() != null ? p.getPosition().name() : null;
+            if (slotPos.equals(pos)) return p;
+            if (groupFallback == null && groupOf(slotPos).equals(groupOf(pos))) {
+                groupFallback = p;
+            }
+        }
+        return groupFallback;
     }
 
     private void initializeFormationIfMissing(Users user, List<PlayerCard> cards) {

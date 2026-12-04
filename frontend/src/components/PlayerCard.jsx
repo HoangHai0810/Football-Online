@@ -257,7 +257,7 @@ const PlayerCard = ({
       {!mini && (
         <>
           <div className="pc-line" />
-          <div className="pc-stats">
+          <div className={`pc-stats${stats.some((s) => (s.value ?? 0) >= 100) ? ' pc-stats-wide' : ''}`}>
             {stats.map((s) => (
               <span key={s.label}><b>{s.value ?? '—'}</b>{s.label}</span>
             ))}

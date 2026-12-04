@@ -79,6 +79,15 @@
   "sourceTeam": "Liverpool",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/9n5dnd1751999911.jpg"
  },
+ "alfredo di stefano": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Alfredo_Di_Stefano_River_Plate.jpg/500px-Alfredo_Di_Stefano_River_Plate.jpg",
+  "name": "Alfredo Di Stéfano",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Alfredo Di Stéfano",
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Alfredo_Di_Stefano_River_Plate.jpg/500px-Alfredo_Di_Stefano_River_Plate.jpg"
+ },
  "alisson becker": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/xj6j4o1788592263.png",
   "name": "Alisson Becker",
@@ -175,6 +184,14 @@
   "sourceTeam": "Real Madrid",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/co0ahr1778818162.jpg"
  },
+ "bastian schweinsteiger": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/890618.png",
+  "name": "Bastian Schweinsteiger",
+  "natMatch": true,
+  "sourceName": "Bastian Schweinsteiger",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/890618.png"
+ },
  "ben white": {
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ben_White_2018.jpg/500px-Ben_White_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "name": "Ben White",
@@ -199,6 +216,14 @@
   "sourceName": "Bernardo Silva",
   "sourceTeam": "Real Madrid",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/kv4bed1786031511.jpg"
+ },
+ "bobby charlton": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/afdq6r1697901644.png",
+  "name": "Bobby Charlton",
+  "natMatch": true,
+  "sourceName": "Bobby Charlton",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/afdq6r1697901644.png"
  },
  "bradley barcola": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/bvm4vi1788550565.png",
@@ -247,6 +272,14 @@
   "sourceName": "Bukayo Saka",
   "sourceTeam": "Arsenal",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/axl31b1769332282.jpg"
+ },
+ "cafu": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/9t0i4f1665653369.png",
+  "name": "Cafu",
+  "natMatch": true,
+  "sourceName": "Cafu",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/9t0i4f1665653369.png"
  },
  "carles puyol": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/qv53581615715607.png",
@@ -504,6 +537,24 @@
   "sourceTeam": "Manchester City",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/bb1agj1727415216.jpg"
  },
+ "eusebio": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Eusebio_en_1973.jpg/500px-Eusebio_en_1973.jpg",
+  "name": "Eusébio",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Eusébio",
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Eusebio_en_1973.jpg/500px-Eusebio_en_1973.jpg"
+ },
+ "fabio cannavaro": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Fabio_Cannavaro_Napoli_1990.jpg/500px-Fabio_Cannavaro_Napoli_1990.jpg",
+  "name": "Fabio Cannavaro",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Fabio Cannavaro",
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Fabio_Cannavaro_Napoli_1990.jpg/500px-Fabio_Cannavaro_Napoli_1990.jpg"
+ },
  "federico chiesa": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/xzkvsm1788591958.png",
   "name": "Federico Chiesa",
@@ -527,6 +578,14 @@
   "sourceName": "Federico Valverde",
   "sourceTeam": "Real Madrid",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/38ndp21771266409.jpg"
+ },
+ "ferenc puskas": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/ibu3e01615743315.png",
+  "name": "Ferenc Puskás",
+  "natMatch": true,
+  "sourceName": "Ferenc Puskás",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/ibu3e01615743315.png"
  },
  "ferland mendy": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/1pewgz1788113536.png",
@@ -559,6 +618,22 @@
   "sourceName": "Florian Wirtz",
   "sourceTeam": "Liverpool",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/299a09ebf5ed56ac72c0995978cce634.jpg"
+ },
+ "francesco totti": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/dtx3j11664302606.png",
+  "name": "Francesco Totti",
+  "natMatch": true,
+  "sourceName": "Francesco Totti",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/dtx3j11664302606.png"
+ },
+ "franco baresi": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/pqnjic1793955433.png",
+  "name": "Franco Baresi",
+  "natMatch": true,
+  "sourceName": "Franco Baresi",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/pqnjic1793955433.png"
  },
  "frank lampard": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/07gc9d1586771288.png",
@@ -608,6 +683,15 @@
   "sourceTeam": "Al-Hilal",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/jf2gcn1716705057.jpg"
  },
+ "garrincha": {
+  "image": "https://r2.thesportsdb.com/images/media/player/thumb/yndsfs1662052832.jpg",
+  "name": "Garrincha",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Garrincha",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/yndsfs1662052832.jpg"
+ },
  "gavi": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/amm91q1726510077.png",
   "name": "Gavi",
@@ -615,6 +699,23 @@
   "sourceName": "Gavi",
   "sourceTeam": "Barcelona",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/go8kev1779731021.jpg"
+ },
+ "george best": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/George_best_1976.jpg/500px-George_best_1976.jpg",
+  "name": "George Best",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "George Best",
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/George_best_1976.jpg/500px-George_best_1976.jpg"
+ },
+ "george weah": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/0pfcow1640301905.png",
+  "name": "George Weah",
+  "natMatch": true,
+  "sourceName": "George Weah",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/0pfcow1640301905.png"
  },
  "gerd muller": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/ocpzk51629114820.png",
@@ -687,6 +788,15 @@
   "sourceName": "Harry Kane",
   "sourceTeam": "Bayern Munich",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/0w9up71770542636.jpg"
+ },
+ "hidetoshi nakata": {
+  "image": "https://r2.thesportsdb.com/images/media/player/thumb/5miam11661857377.jpg",
+  "name": "Hidetoshi Nakata",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Hidetoshi Nakata",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/5miam11661857377.jpg"
  },
  "ibrahima konate": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/ffno6e1788113224.png",
@@ -1096,6 +1206,15 @@
   "sourceTeam": "Borussia Dortmund",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/ox9wte1717423416.jpg"
  },
+ "marco van basten": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Marco_van_Basten_%282%29_%28cropped%29.jpg/500px-Marco_van_Basten_%282%29_%28cropped%29.jpg",
+  "name": "Marco van Basten",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Marco van Basten",
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Marco_van_Basten_%282%29_%28cropped%29.jpg/500px-Marco_van_Basten_%282%29_%28cropped%29.jpg"
+ },
  "marcus rashford": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/ucqzx51789120947.png",
   "name": "Marcus Rashford",
@@ -1152,6 +1271,15 @@
   "sourceTeam": "Manchester United",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/aaayxv1770993878.jpg"
  },
+ "michel platini": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/88/Platini_juventus2_%28cropped%29.jpg",
+  "name": "Michel Platini",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Michel Platini",
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/88/Platini_juventus2_%28cropped%29.jpg"
+ },
  "micky van de ven": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/l2p45j1789397537.png",
   "name": "Micky van de Ven",
@@ -1175,6 +1303,14 @@
   "sourceName": "Milan Škriniar",
   "sourceTeam": "Fenerbahce",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/knn8491704623903.jpg"
+ },
+ "miroslav klose": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/byuudz1591951978.png",
+  "name": "Miroslav Klose",
+  "natMatch": true,
+  "sourceName": "Miroslav Klose",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/byuudz1591951978.png"
  },
  "mohamed salah": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/3blc581757088735.png",
@@ -1232,6 +1368,14 @@
   "sourceTeam": "Paris SG",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/ocycug1770217690.jpg"
  },
+ "oliver kahn": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/i5wz1x1656104738.png",
+  "name": "Oliver Kahn",
+  "natMatch": true,
+  "sourceName": "Oliver Kahn",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/i5wz1x1656104738.png"
+ },
  "olivier giroud": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/d8iadf1766077487.png",
   "name": "Olivier Giroud",
@@ -1263,6 +1407,14 @@
   "sourceName": "Paolo Maldini",
   "sourceTeam": "_Retired Soccer",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/gmed2k1711199499.jpg"
+ },
+ "park ji sung": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/xv13mf1715781530.png",
+  "name": "Park Ji-sung",
+  "natMatch": true,
+  "sourceName": "Park Ji-sung",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/xv13mf1715781530.png"
  },
  "patrick vieira": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/5yaiiv1654254461.png",
@@ -1450,6 +1602,15 @@
   "sourceTeam": "Ravenna",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/2dyq4u1533490608.jpg"
  },
+ "ronaldo nazario": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Ronaldo_2002_cropped.jpg",
+  "name": "Ronaldo Nazário",
+  "natMatch": true,
+  "photo": true,
+  "sourceName": "Ronaldo Nazário",
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Ronaldo_2002_cropped.jpg"
+ },
  "roy keane": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/y4b5zm1711379163.png",
   "name": "Roy Keane",
@@ -1481,6 +1642,14 @@
   "sourceName": "Ryan Giggs",
   "sourceTeam": "_Retired Soccer",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/i5c8fo1612098367.jpg"
+ },
+ "samuel eto o": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/qrxxvv1430384756.png",
+  "name": "Samuel Eto'o",
+  "natMatch": true,
+  "sourceName": "Samuel Eto'o",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/qrxxvv1430384756.png"
  },
  "serhou guirassy": {
   "image": "https://r2.thesportsdb.com/images/media/player/cutout/ljqkhh1756326306.png",
@@ -1666,12 +1835,29 @@
   "sourceTeam": "Tottenham Hotspur",
   "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/7n6vkm1628845984.jpg"
  },
+ "yaya toure": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/hvmjx81654243164.png",
+  "name": "Yaya Touré",
+  "natMatch": true,
+  "sourceName": "Yaya Touré",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/hvmjx81654243164.png"
+ },
  "zinedine zidane": {
-  "image": "https://r2.thesportsdb.com/images/media/player/cutout/ae7bng1586814446.png",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Zinedine_zidane_wcf_2006-edit.jpg/500px-Zinedine_zidane_wcf_2006-edit.jpg",
   "name": "Zinedine Zidane",
   "natMatch": true,
+  "photo": true,
   "sourceName": "Zinedine Zidane",
-  "sourceTeam": "France",
-  "thumb": "https://r2.thesportsdb.com/images/media/player/thumb/trvvrs1474915622.jpg"
+  "sourceTeam": "Wikimedia Commons",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Zinedine_zidane_wcf_2006-edit.jpg/500px-Zinedine_zidane_wcf_2006-edit.jpg"
+ },
+ "zlatan ibrahimovic": {
+  "image": "https://r2.thesportsdb.com/images/media/player/cutout/j1g9au1632386587.png",
+  "name": "Zlatan Ibrahimović",
+  "natMatch": true,
+  "sourceName": "Zlatan Ibrahimović",
+  "sourceTeam": "TheSportsDB",
+  "thumb": "https://r2.thesportsdb.com/images/media/player/cutout/j1g9au1632386587.png"
  }
 }
