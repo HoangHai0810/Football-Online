@@ -2,11 +2,11 @@ name: Keep Alive
 
 # Render free web services spin down after ~15 minutes without traffic,
 # and the next visitor then waits minutes for the JVM to boot. Pinging
-# the backend root every 10 minutes keeps the instance awake. The root
-# path returns 401 from Spring Security without touching the database,
-# so Neon compute can still scale to zero between real queries and the
-# free CU-hour budget is preserved. Any HTTP response counts as awake;
-# only a connection failure after retries fails the run.
+# the backend /health endpoint every 10 minutes keeps the instance awake.
+# /health returns 200 "ok" from Spring Security without touching the
+# database, so Neon compute can still scale to zero between real queries
+# and the free CU-hour budget is preserved. Any HTTP response counts as
+# awake; only a connection failure after retries fails the run.
 
 on:
   schedule:
@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - name: Ping backend root
+      - name: Ping backend health endpoint
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 180 --retry 2 --retry-delay 10 --retry-all-errors https://football-backend-bpn2.onrender.com/ || echo 000)
-          echo "Backend root responded HTTP $code"
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 180 --retry 2 --retry-delay 10 --retry-all-errors https://football-backend-bpn2.onrender.com/health || echo 000)
+          echo "Backend health endpoint responded HTTP $code"
           if [ "$code" = "000" ]; then
             echo "Backend unreachable after retries"
             exit 1
